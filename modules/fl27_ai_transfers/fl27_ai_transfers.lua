@@ -2852,18 +2852,23 @@ end
 -- club ident, &your club ident, &your coach key (team record +0x28C, 8 bytes), date), the call the
 -- game's season-end offers to you make (0xFA2D40, date = the global at 0x37F47F8). Then the state
 -- byte is 3 and it goes on. Built offline with keystone, checked with capstone (/tmp/v123/ocave2.py).
--- Control at ocave + 0x1F0: byte 0 state (0 idle, 1 asked, 2 running, 3 done), 1 flag, 2 job,
--- 3 progress of job 1 (1 inside 0xF9FF60, 2 returned), +8 club ident, +12 your club ident,
+-- v125: jobs 2 and 3 answer an offer the way the offer screen does (ModeOfferAccept 0xB96010): the
+-- object from 0xEE7160 (mode object +0xB0, locked like the agent), then 2 = accept 0xF3F260(obj,
+-- kind, &club ident) (finds that club's offer and stores its key as the accepted one), 3 = take the
+-- acceptance back 0xF3F430(obj, kind) (FFFF). kind = byte 1 (0 clubs, 1 national teams).
+-- Control at ocave + 0x238: byte 0 state (0 idle, 1 asked, 2 running, 3 done), 1 flag / kind, 2 job,
+-- 3 progress of jobs 1-3 (1 inside the game call, 2 returned), +8 club ident, +12 your club ident,
 -- +16 coach key (8), +24 date. Notes: fl27-job-offers-re.md.
-X.RVA_MAKE_OFFERS, X.OCAVE_TBL, X.OCAVE_CTRL, X.OCAVE_SIZE = 0xFD2780, 0x1A0, 0x1F0, 0x210
-X.OCAVE_HEX = "50488d05e80100008038010f8599000000c60002515241504151415241539c4881ec80000000f30f7f442420f30f7f4c2430f30f7f542440f30f7f5c2450f30f7f642460f30f7f6c2470488d0d9f01000080790201740e0fb6510131c9ff153d010000eb05e847000000488d057f010000c60003f30f6f442420f30f6f4c2430f30f6f542440f30f6f5c2450f30f6f642460f30f6f6c24704881c4800000009d415b415a415941585a5958ff253701000057534883ec584889cf48c74424300000000048c744243800000000488d4c2430ff15d1000000488d4c2430ff15ce00000084c00f8496000000488d542430488d4c2440ff15be0000004889c34889c2488d4c2438ff15ad000000488d4c2438ff15aa0000004885c074094889c1ff15a40000004889d9ff15a3000000488d4c2430ff15880000004889c1488d57084c8d470c4c8d4f108b471889442420c6470301ff1588000000c6470302488d4c2438ff15590000004885c074094889c1ff1563000000488d4c2438ff1550000000488d4c2430ff15450000004883c4585b5fc366666666662e0f1f840000000000"
+X.RVA_MAKE_OFFERS, X.OCAVE_TBL, X.OCAVE_CTRL, X.OCAVE_SIZE = 0xFD2780, 0x1D0, 0x238, 0x258
+X.OCAVE_HEX = "50488d05300200008038010f8599000000c60002515241504151415241539c4881ec80000000f30f7f442420f30f7f4c2430f30f7f542440f30f7f5c2450f30f7f642460f30f7f6c2470488d0de701000080790200750e0fb6510131c9ff156d010000eb05e847000000488d05c7010000c60003f30f6f442420f30f6f4c2430f30f6f542440f30f6f5c2450f30f6f642460f30f6f6c24704881c4800000009d415b415a415941585a5958ff257f0100005753564883ec504889cf0fb6770283fe030f870001000048c74424300000000048c744243800000000488d4c243083fe017508ff15ee000000eb06ff1526010000488d4c2430ff15e300000084c00f84b8000000488d542430488d4c2440ff15d30000004889c34889c2488d4c2438ff15c2000000488d4c2438ff15bf0000004885c074094889c1ff15b90000004889d9ff15b8000000488d4c2430ff159d0000004889c1c647030183fe01751b488d57084c8d470c4c8d4f108b471889442420ff1598000000eb1b0fb6570183fe02750c4c8d4708ff1593000000eb06ff1593000000c6470302488d4c2438ff154c0000004885c074094889c1ff1556000000488d4c2438ff1543000000488d4c2430ff15380000004883c4505e5b5fc3"
 -- table order = the cave's call slots; each entry checked against the first 12 bytes of the stock exe
 X.OCAVE_FUNCS = {
     { 0xFD2780, "40574883ec4048c7442428fe" }, { 0xEE1D70, "48894c240853574883ec4848" },
     { 0xEDF7C0, "488b0180781000750a488378" }, { 0xEDF3C0, "4c8b02b8010000004c8901f0" },
     { 0xEDF9C0, "488b014885c07405488b4008" }, { 0xEDF970, "48895c2408574883ec20488b" },
     { 0xEDF4E0, "40574883ec3048c7442420fe" }, { 0xEDF760, "40574883ec20488b4178488b" },
-    { 0xF9FF60, "48894c240855565741544155" },
+    { 0xF9FF60, "48894c240855565741544155" }, { 0xEE7160, "48894c240853574883ec4848" },
+    { 0xF3F260, "488bc441564883ec6048c740" }, { 0xF3F430, "83fa027d14488b81e8000000" },
 }
 X.RVA_OFFER_DATE = 0x37F47F8
 function X.hex(s) return (s:gsub(".", function(ch) return string.format("%02X", ch:byte()) end)) end
@@ -2876,7 +2881,7 @@ function X.ocave_build(back)
         end
         tbl = tbl .. memory.pack("u64", base + f[1])
     end
-    local oc = num(memory.allocate_codecave(0x240))
+    local oc = num(memory.allocate_codecave(0x280))
     if not oc then log("ai_transfers: no code cave for the job offer runner") return back end
     memory.write(oc + X.OCAVE_CTRL, string.rep("\0", X.OCAVE_SIZE - X.OCAVE_CTRL))
     memory.write(oc + X.OCAVE_TBL, tbl .. memory.pack("u64", back))
@@ -4531,6 +4536,10 @@ local function poll_cmd()
     elseif cmd:match("^offeradd|") then
         local ok, why = X.api.add_manager_offer(tonumber(cmd:match("^offeradd|(%d+)")))
         journal("ai_transfers: offeradd: %s %s", tostring(ok), tostring(why or ""))
+        return
+    elseif cmd:match("^offeraccept|") or cmd == "offercancel" then
+        local ok, why = X.api.answer_manager_offer(tonumber(cmd:match("^offeraccept|(%d+)")), cmd == "offercancel" and "cancel" or "accept")
+        journal("ai_transfers: %s: %s %s (state %s)", cmd, tostring(ok), tostring(why or ""), tostring(X.api.make_manager_offers_state()))
         return
     elseif cmd:match("^offerone|") then
         local ok, why = X.api.make_manager_offer(tonumber(cmd:match("^offerone|(%d+)")))
@@ -6536,6 +6545,37 @@ end
 function X.api.make_manager_offers_state()
     if not X.ocave then return nil end
     return ({ [0] = "idle", "asked", "running", "done" })[rd(X.ocave + X.OCAVE_CTRL, 1):byte(1)]
+end
+
+-- answer_manager_offer(team_id, answer) (v125): answer = "accept" (that club's offer becomes the one
+-- you accepted, as the offer screen's Accept does) or "cancel" (take back an acceptance; team_id is
+-- not needed). Runs at the next pass of the game thread; make_manager_offers_state() says when.
+-- The game still holds the move until the season ends. UNPROVEN in game: test on a copy save.
+function X.api.answer_manager_offer(team_id, answer)
+    if not X.ocave then return false, "the job offer runner is not installed" end
+    if answer ~= "accept" and answer ~= "cancel" then return false, "answer must be accept or cancel" end
+    local cx, human = X.api_human()
+    if not human then return false, "no career loaded" end
+    if X.match_busy(cx) then return false, "a match is being set up or played" end
+    local st = rd(X.ocave + X.OCAVE_CTRL, 1):byte(1)
+    if st == 1 or st == 2 then return false, "running" end
+    local c = X.ocave + X.OCAVE_CTRL
+    if answer == "accept" then
+        local tid = tonumber(team_id)
+        local slot = tid and X.world(cx).slot_of[tid]
+        if not slot then return false, "unknown club" end
+        local ident = tid * 16384 + slot
+        if u32(cx + OFF_TEAMS + slot * TEAM_STRIDE) ~= ident then return false, "club record does not match" end
+        if ident == human then return false, "that is your own club" end
+        memory.write(c + 8, memory.pack("u32", ident))
+        memory.write(c + 1, "\0\2\0")
+        journal("ai_transfers: answer_manager_offer: asked the game to accept the offer from %s (%d)", X.team_name(cx, ident), tid)
+    else
+        memory.write(c + 1, "\0\3\0")
+        journal("ai_transfers: answer_manager_offer: asked the game to take back your acceptance")
+    end
+    memory.write(c, "\1")
+    return true
 end
 
 -- make_manager_offer(team_id) (v123): asks the game to make you ONE job offer from that club, with
@@ -8771,6 +8811,14 @@ function X.league_fixtures(league_id, n)
     return out
 end
 
+-- refresh_fixtures() (v124): drops the per-game-day fixture caches (club matches, league and
+-- competition details), so the next fixtures()/club call re-reads the match records. For a fixture
+-- another module rewrites mid-day (the friendlies module's all-star swap). The competition map stays.
+function X.api.refresh_fixtures()
+    X.club_cache, X.lgs_cache, X.cd_cache = {}, {}, {}
+    return true
+end
+
 function X.api.fixtures(n, league_n)
     if league_n ~= nil then return X.league_fixtures(n, league_n) end
     local cx, human = X.api_ready()
@@ -9914,7 +9962,7 @@ function X.api.boost_player(player_id, opts)
     return out
 end
 
-X.VERSION = "v123"
+X.VERSION = "v125"
 X.api.version = X.VERSION
 
 -- Sider overlay page (space bar, then the module keys to reach it): the state of this career and

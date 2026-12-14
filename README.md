@@ -7,7 +7,7 @@ Technical Area, the in-game manager app, lives in its own repository: [Sea-Basse
 ## What is in here
 | Folder | What | Version |
 |---|---|---|
-| `modules/fl27_ai_transfers` | CPU transfer AI for Master League (a port of LM AI Director 1.3.0): CPU clubs buy, sell, loan, release and sign free agents through the game's own transfer code; release clauses; season-end rating and value changes; a read and write interface (`ctx.fl27.transfers`) for other modules | v123 |
+| `modules/fl27_ai_transfers` | CPU transfer AI for Master League (a port of LM AI Director 1.3.0): CPU clubs buy, sell, loan, release and sign free agents through the game's own transfer code; release clauses; season-end rating and value changes; a read and write interface (`ctx.fl27.transfers`) for other modules | v125 |
 | `modules/fl27_friendlies` | Puts your club into one of the game's own Master League summer pre-season tours; All-Star match against a World Selection side after a trophy | 0.5.4 |
 | `modules/fl27_regens` | Master League regens get a new identity: name from a nationality name bank, potential, abilities, style, skills, contract | 1.32 |
 | `modules/ML_FastForward` | Master League fast forward to a date (the game runs its own days); Technical Area's Continue and sim-to-date use it | 1.9 |
