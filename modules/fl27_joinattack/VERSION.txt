@@ -1,0 +1,8 @@
+﻿fl27_joinattack  release 2026-11-17  (no version string in the file)
+fl27_joinattack.lua  13,111 bytes  MD5 A3E83945B15524E5EC6AF5B2AE997EC9
+fl27_joinattack.ini      55 bytes  MD5 BAFEF56EF00A0A07A699E7FDC90EABD6  (enabled = 1, write = 1, log_changes = 15, verbose = 0)
+Not shipped: fl27_joinattack.log and fl27_joinattack_clubs.txt (runtime output).
+sider.ini: lua.module = "fl27_joinattack.lua" (line 363 on 26 Nov), after fl27_budget.lua.
+
+In Master League, re-picks every CPU club's three "Players to Join Attack" (corners) as its three best aerial players (heading, jump, physical contact) on career load and on each in-game date change, because the game keeps the Edit-file picks as squad indices that drift after transfers. Writes only those three bytes per club (tactics record +530..532), never the human club, only when write = 1, via plain ffi copy; refuses to write unless at least 80% of clubs decode and 100 have a valid line-up. Needs Sider 7 with memory and ffi, FL27 27.1.x.
+LIMIT: knows only the stock and Carabao memory layouts (1,600-team table, date at context+0x1642A24). On the current GigaPack world (8,000-team table) it does nothing: its log has no run since 2026-11-20 02:00. A port to that layout is offered, not done.

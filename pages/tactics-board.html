@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL27 Tactics Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: club tabs on top, one large animated pitch beside the settings card, three still phases underneath */
+:root{
+  --bg:#eef0ea; --panel:#fbfcf8; --ink:#17201b; --muted:#5d6a62; --rule:#cfd6cb;
+  --pitch:#2f6b4a; --pitch-2:#2a6144; --line:rgba(255,255,255,.55);
+  --accent:#d2452f; --chip:#17201b; --chip-ink:#fbfcf8; --moved:#f2b632;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111613; --panel:#1a211d; --ink:#e9eee8; --muted:#9aa89f; --rule:#2c3731;
+    --pitch:#245339; --pitch-2:#204a33; --line:rgba(255,255,255,.42);
+    --accent:#ef6a52; --chip:#e9eee8; --chip-ink:#111613; --moved:#f2b632; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111613; --panel:#1a211d; --ink:#e9eee8; --muted:#9aa89f; --rule:#2c3731;
+  --pitch:#245339; --pitch-2:#204a33; --line:rgba(255,255,255,.42);
+  --accent:#ef6a52; --chip:#e9eee8; --chip-ink:#111613; --moved:#f2b632; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.sub{color:var(--muted);max-width:65ch;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:6px 14px;border:1.5px solid var(--rule);background:var(--panel);border-radius:4px}
+.tab[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink);border-color:var(--chip)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;align-items:start}
+.stage{display:flex;flex-direction:column;gap:10px}
+.phasebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ph{padding:5px 12px;border:1.5px solid var(--rule);background:var(--panel);border-radius:999px;font-size:13px;font-weight:500}
+.ph[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.play{margin-left:auto;padding:5px 14px;border:0;background:var(--accent);color:#fff;border-radius:999px;font-size:13px;font-weight:600}
+svg{display:block;width:100%;height:auto}
+.pitch{border-radius:6px;overflow:hidden}
+.pl{transition:transform .9s cubic-bezier(.5,.1,.2,1)}
+@media (prefers-reduced-motion: reduce){.pl{transition:none}}
+.dot{fill:#fbfcf8;stroke:#17201b;stroke-width:.5}
+.gk .dot{fill:#f2b632}
+.code{font-family:var(--display);font-weight:700;font-size:3.4px;fill:#17201b;text-anchor:middle}
+.nm{font-family:var(--body);font-weight:600;font-size:3px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:.7px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+h2{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margin:0;text-transform:uppercase}
+.mgr{color:var(--muted);font-size:13px;margin:0}
+.shape{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.shape dt{color:var(--muted);font-size:13px}
+.shape dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.set div{display:flex;flex-direction:column}
+.set dt{color:var(--muted);font-size:12px}
+.set dd{margin:0;font-size:14px;font-weight:500}
+.bar{height:6px;border-radius:3px;background:var(--rule);position:relative;margin-top:5px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--accent)}
+.moves{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--rule);font-size:14px}
+.moves li{margin:2px 0}
+.status{font-size:12px;color:var(--muted);margin:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--rule);font-size:12px;font-weight:600;margin-right:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.three figcaption{font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;gap:8px}
+.three figcaption span{color:var(--muted);font-family:var(--body);font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}
+.mini .dot{stroke-width:.6}
+.mini .mv .dot{fill:var(--moved)}
+.legend{font-size:12px;color:var(--muted);margin:0}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--moved);border:1px solid #17201b;vertical-align:-1px;margin-right:4px}
+@media (max-width:760px){.main{grid-template-columns:1fr}h1{font-size:32px}}
+@media (max-width:480px){.three{grid-template-columns:1fr}.set{grid-template-columns:1fr}}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pr{padding:5px 12px;border:1.5px solid var(--rule);background:var(--panel);border-radius:4px;font-size:13px;font-weight:600}
+.pr[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink);border-color:var(--chip)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FL27 Tactics Board</h1>
+    <p class="sub">Six of the twenty Premier League tactics installed on 24 November 2026, drawn from the same numbers the game now holds. Pick a club and a preset, then press Play to watch the team move from kick-off to attack to defence.</p>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div class="main">
+    <div class="stage">
+      <div class="presets" id="presets"></div>
+      <div class="phasebar" id="phasebar"></div>
+      <div class="pitch"><svg id="big" viewBox="0 0 104 150" role="img" aria-label="Animated pitch"></svg></div>
+    </div>
+    <aside class="card" id="card"></aside>
+  </div>
+  <div class="three" id="three"></div>
+  <p class="legend"><b></b>Yellow in the small boards marks a player whose role or position changes clearly from that preset's kick-off. Coordinates are the game's own (x 5 to 99 across, y 3 to 47 up the pitch). Names are the default XI; the game's auto line-up may pick others on the day.</p>
+</div>
+<script>
+const CLUBS=[{"n":"Arsenal","p":["Raya","Konsa","Magalhães","Timber","Calafiori","Rice","Guimarães","Ødegaard","Madueke","Tzolis","Havertz"],"j":["Magalhães","Konsa","Calafiori"],"s":[["poss","short","aggr","flex",8,6],["poss","short","cons","maintain",6,7],["poss","short","aggr","flex",9,5]],"f":[[["GK,52,3","CB,64,10","CB,39,10","RB,89,13","LB,13,13","DMF,57,20","CMF,43,25","AMF,55,31","RWF,91,38","LWF,14,38","CF,53,44"],["GK,52,3","CB,60,12","CB,31,12","RB,84,12","DMF,41,21","DMF,61,22","AMF,35,32","AMF,70,33","RWF,98,42","LWF,10,41","CF,51,46"],["GK,52,3","CB,61,14","CB,44,14","RB,89,14","LB,14,15","DMF,60,25","DMF,42,23","SS,58,39","RMF,88,28","LMF,14,29","CF,42,40"]],[["GK,52,3","CB,64,10","CB,39,10","RB,89,13","LB,13,13","DMF,57,20","CMF,43,25","CMF,55,24","RMF,91,26","LMF,14,26","CF,53,44"],["GK,52,3","CB,64,11","CB,39,11","RB,89,14","LB,13,14","DMF,57,20","CMF,43,26","AMF,55,30","RMF,91,30","LMF,14,30","CF,53,45"],["GK,52,3","CB,64,10","CB,39,10","RB,89,12","LB,13,12","DMF,57,19","CMF,43,23","CMF,55,23","RMF,91,22","LMF,14,22","CF,53,40"]],[["GK,52,3","CB,64,10","CB,39,10","RB,89,13","LB,13,13","DMF,57,20","CMF,43,25","SS,55,37","RWF,91,38","LWF,14,38","CF,53,44"],["GK,52,3","CB,60,13","CB,31,13","RB,84,13","DMF,41,22","DMF,61,23","AMF,35,33","SS,70,39","RWF,98,43","LWF,10,42","CF,51,47"],["GK,52,3","CB,64,14","CB,39,14","RB,89,15","LB,13,15","DMF,57,24","CMF,43,27","SS,55,38","RWF,91,36","LWF,14,36","CF,53,42"]]]},{"n":"Liverpool","p":["Becker","Araújo","Dijk","Frimpong","Kerkez","Gravenberch","Allister","Wirtz","Szoboszlai","Gakpo","Isak"],"j":["Dijk","Araújo","Isak"],"s":[["counter","short","aggr","flex",7,7],["counter","short","cons","maintain",5,8],["counter","short","aggr","flex",8,6]],"f":[[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,14,13","DMF,60,20","DMF,45,20","AMF,53,31","RWF,90,38","LWF,14,38","CF,51,44"],["GK,52,3","CB,63,12","CB,39,13","RMF,95,25","LMF,8,26","DMF,56,21","DMF,45,22","AMF,51,34","SS,74,40","SS,30,41","CF,54,45"],["GK,52,3","CB,63,14","CB,42,15","RB,90,15","LB,14,15","DMF,60,25","DMF,43,25","SS,56,39","RWF,85,36","LWF,20,36","CF,45,42"]],[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,14,13","DMF,60,20","DMF,45,20","CMF,53,24","RMF,90,26","LMF,14,26","CF,51,44"],["GK,52,3","CB,64,11","CB,39,11","RB,90,14","LB,14,14","DMF,60,20","DMF,45,20","AMF,53,30","RMF,90,30","LMF,14,30","CF,51,45"],["GK,52,3","CB,64,10","CB,39,10","RB,90,12","LB,14,12","DMF,60,19","DMF,45,19","CMF,53,23","RMF,90,22","LMF,14,22","CF,51,40"]],[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,14,13","DMF,60,20","CMF,45,26","SS,53,37","RWF,90,38","LWF,14,38","CF,51,44"],["GK,52,3","CB,63,13","CB,39,14","RMF,95,26","LMF,8,27","DMF,56,22","CMF,45,27","SS,51,39","SS,74,41","SS,30,42","CF,54,46"],["GK,52,3","CB,64,14","CB,39,14","RB,90,15","LB,14,15","DMF,60,24","CMF,45,27","SS,53,38","RWF,90,36","LWF,14,36","CF,51,42"]]]},{"n":"Manchester City","p":["Donnarumma","Dias","Gvardiol","Khusanov","O'Reilly","Fernández","Foden","Cherki","Semenyo","Doku","Haaland"],"j":["Dias","Gvardiol","Haaland"],"s":[["poss","short","aggr","flex",8,6],["poss","short","cons","maintain",6,7],["poss","short","aggr","flex",9,5]],"f":[[["GK,52,3","CB,63,10","CB,40,10","RB,89,13","LB,15,13","DMF,57,20","CMF,43,25","AMF,53,31","RWF,91,38","LWF,15,38","CF,53,44"],["GK,52,3","CB,56,10","CB,28,12","RB,85,13","DMF,43,23","DMF,62,22","AMF,40,34","AMF,66,34","RWF,96,41","LWF,5,40","CF,50,47"],["GK,52,3","CB,61,14","CB,41,14","RB,89,14","LB,17,15","DMF,58,25","DMF,42,25","SS,61,40","RMF,88,28","LMF,15,30","CF,44,40"]],[["GK,52,3","CB,63,10","CB,40,10","RB,89,13","LB,15,13","DMF,57,20","CMF,43,25","CMF,53,24","RMF,91,26","LMF,15,26","CF,53,44"],["GK,52,3","CB,63,11","CB,40,11","RB,89,14","LB,15,14","DMF,57,20","CMF,43,26","AMF,53,30","RMF,91,30","LMF,15,30","CF,53,45"],["GK,52,3","CB,63,10","CB,40,10","RB,89,12","LB,15,12","DMF,57,19","CMF,43,23","CMF,53,23","RMF,91,22","LMF,15,22","CF,53,40"]],[["GK,52,3","CB,63,10","CB,40,10","RB,89,13","LB,15,13","DMF,57,20","CMF,43,25","SS,53,37","RWF,91,38","LWF,15,38","CF,53,44"],["GK,52,3","CB,56,11","CB,28,13","RB,85,14","DMF,43,24","DMF,62,23","AMF,40,34","SS,66,39","RWF,96,42","LWF,5,41","CF,50,47"],["GK,52,3","CB,63,14","CB,40,14","RB,89,15","LB,15,15","DMF,57,24","CMF,43,27","SS,53,38","RWF,91,36","LWF,15,36","CF,53,42"]]]},{"n":"Newcastle","p":["Pope","Thiaw","Botman","Dedić","Hall","Miley","González","Joelinton","Elanga","Barnes","Wissa"],"j":["Botman","Thiaw","Joelinton"],"s":[["counter","short","aggr","flex",7,7],["counter","short","cons","maintain",5,8],["counter","short","aggr","flex",8,6]],"f":[[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,15,13","DMF,60,20","DMF,43,20","AMF,51,31","RWF,89,38","LWF,13,38","CF,51,44"],["GK,52,3","CB,73,10","CB,30,11","RMF,93,27","LMF,11,28","DMF,54,22","CB,53,8","AMF,50,33","SS,69,41","SS,32,39","CF,54,46"],["GK,52,3","CB,61,15","CB,44,13","RB,90,15","LB,13,15","DMF,60,25","DMF,43,24","SS,55,39","RWF,88,37","LWF,19,37","CF,47,43"]],[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,15,13","DMF,60,20","DMF,43,20","CMF,51,24","RMF,89,26","LMF,13,26","CF,51,44"],["GK,52,3","CB,64,11","CB,39,11","RB,90,14","LB,15,14","DMF,60,20","DMF,43,20","AMF,51,30","RMF,89,30","LMF,13,30","CF,51,45"],["GK,52,3","CB,64,10","CB,39,10","RB,90,12","LB,15,12","DMF,60,19","DMF,43,19","CMF,51,23","RMF,89,22","LMF,13,22","CF,51,40"]],[["GK,52,3","CB,64,10","CB,39,10","RB,90,13","LB,15,13","CMF,60,26","DMF,43,20","SS,51,37","RWF,89,38","LWF,13,38","CF,51,44"],["GK,52,3","CB,73,11","CB,30,12","RMF,93,28","LMF,11,29","CMF,54,27","CB,53,9","SS,50,39","SS,69,42","SS,32,40","CF,54,47"],["GK,52,3","CB,64,14","CB,39,14","RB,90,15","LB,15,15","CMF,60,27","DMF,43,24","SS,51,38","RWF,89,36","LWF,13,36","CF,51,42"]]]},{"n":"Chelsea","p":["Martínez","James","Lacroix","Colwill","Palestra","Neto","Caicedo","Lavia","Palmer","Rogers","Pedro"],"j":["Lacroix","Colwill","Pedro"],"s":[["poss","short","cons","flex",5,7],["poss","short","cons","maintain",3,9],["poss","short","cons","flex",6,6]],"f":[[["GK,52,3","CB,71,10","CB,52,9","CB,33,10","RMF,92,24","LMF,13,24","DMF,61,20","DMF,43,20","AMF,67,32","AMF,39,32","CF,51,44"],["GK,52,3","CB,74,12","CB,52,10","CB,30,13","RMF,86,21","LWF,7,42","CMF,62,29","DMF,46,19","AMF,69,34","SS,36,39","CF,53,44"],["GK,52,3","CB,69,10","CB,50,10","CB,35,10","RB,89,14","LB,12,13","DMF,59,19","DMF,42,20","RMF,87,24","LMF,17,22","CF,51,41"]],[["GK,52,3","CB,71,10","CB,52,9","CB,33,10","RB,92,13","LB,13,13","DMF,61,20","DMF,43,20","CMF,67,24","CMF,39,24","CF,51,44"],["GK,52,3","CB,71,11","CB,52,10","CB,33,11","RB,92,14","LB,13,14","DMF,61,20","DMF,43,20","AMF,67,30","AMF,39,30","CF,51,45"],["GK,52,3","CB,71,8","CB,52,7","CB,33,8","RB,92,10","LB,13,10","DMF,61,17","DMF,43,17","CMF,67,21","CMF,39,21","CF,51,40"]],[["GK,52,3","CB,71,10","CB,52,9","CB,33,10","RMF,92,24","LMF,13,24","DMF,61,20","CMF,43,26","SS,67,37","SS,39,37","CF,51,44"],["GK,52,3","CB,74,13","CB,52,11","CB,30,14","RMF,86,22","LWF,7,43","CMF,62,30","CMF,46,27","SS,69,39","SS,36,40","CF,53,45"],["GK,52,3","CB,71,12","CB,52,11","CB,33,12","RMF,92,28","LMF,13,28","DMF,61,22","CMF,43,25","SS,67,38","SS,39,38","CF,51,42"]]]},{"n":"Hull","p":["Tzolakis","Ajayi","Egan","Mendy","Coyle","Giles","Crooks","Slater","Belloumi","Stroud","McBurnie"],"j":["Egan","Ajayi","McBurnie"],"s":[["counter","long","cons","maintain",3,10],["counter","long","cons","maintain",2,10],["counter","long","cons","flex",4,9]],"f":[[["GK,52,3","CB,70,10","CB,52,9","CB,33,10","RB,91,13","LB,11,13","CMF,61,23","CMF,45,23","RMF,87,27","LMF,16,27","CF,52,43"],["GK,52,3","CB,72,12","CB,53,9","CB,33,12","RMF,90,25","LMF,14,26","CMF,58,23","CMF,42,25","RWF,89,37","LWF,16,39","CF,53,46"],["GK,52,3","CB,71,8","CB,54,9","CB,33,8","RB,92,12","LB,12,12","DMF,59,17","DMF,43,19","RMF,86,21","LMF,16,21","CF,53,41"]],[["GK,52,3","CB,70,10","CB,52,9","CB,33,10","RB,91,13","LB,11,13","CMF,61,23","CMF,45,23","RMF,87,27","LMF,16,27","CF,52,43"],["GK,52,3","CB,70,11","CB,52,10","CB,33,11","RB,91,14","LB,11,14","CMF,61,26","CMF,45,26","RMF,87,30","LMF,16,30","CF,52,45"],["GK,52,3","CB,70,8","CB,52,7","CB,33,8","RB,91,10","LB,11,10","CMF,61,21","CMF,45,21","RMF,87,20","LMF,16,20","CF,52,40"]],[["GK,52,3","CB,70,10","CB,52,9","CB,33,10","RB,91,13","LB,11,13","CMF,61,23","CMF,45,23","RMF,87,27","LMF,16,27","CF,52,43"],["GK,52,3","CB,72,13","CB,53,10","CB,33,13","RMF,90,26","LMF,14,27","CMF,58,24","CMF,42,26","RWF,89,38","LWF,16,40","CF,53,47"],["GK,52,3","CB,70,12","CB,52,11","CB,33,12","RB,91,13","LB,11,13","CMF,61,25","CMF,45,25","RMF,87,28","LMF,16,28","CF,52,42"]]]}];
+const PH=["Kick-off","In possession","Out of possession"],PR=["1 Main","2 Defensive","3 Attacking"];
+const INFO={
+ "Arsenal":["Mikel Arteta",["Calafiori steps off the left into midfield beside Rice.","Timber tucks in to make a back three and keeps the right-back role.","Out of possession the 10 jumps up beside the striker in a high 4-4-2."]],
+ "Liverpool":["Andoni Iraola",["Both full-backs push level with the midfield for the width.","Gakpo and Szoboszlai come inside as second strikers around Isak.","Without the ball the wingers stay high and the 10 joins the press."]],
+ "Manchester City":["Enzo Maresca",["O'Reilly inverts from left-back to form the pivot.","Gvardiol slides wide left of a back three; Khusanov tucks in.","Twin 10s inside wingers who hug the touchline."]],
+ "Newcastle":["Matthias Jaissle",["One holding midfielder drops between the centre-backs.","That releases both full-backs to the height of the midfield.","Wingers come inside as second strikers for fast vertical attacks."]],
+ "Chelsea":["Xabi Alonso",["Left wing-back goes very high, almost a winger.","Right wing-back stays deeper and narrower to help build.","Both wing-backs drop into a back five without the ball."]],
+ "Hull":["Sergej Jakirovic",["Five at the back with defensive line 3, the deepest block of the twenty.","Wing-backs step into midfield and the wide men become wingers in a 3-4-3.","Presets vary least here: the attacking one only presses higher."]]
+};
+const WORD={poss:"Possession",counter:"Counter attack",short:"Short pass",long:"Long pass",aggr:"Aggressive",cons:"Conservative",flex:"Flexible",maintain:"Maintain formation"};
+const MID=["DMF","CMF","LMF","RMF","AMF"],DEF=["CB","LB","RB"];
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const py=y=>142-y*2.7;
+const P=(c,pr,ph,i)=>{const a=c.f[pr][ph][i].split(",");return [a[0],+a[1],+a[2]]};
+function shape(c,pr,ph){let d=0,m=0,f=0;for(let i=1;i<11;i++){const r=P(c,pr,ph,i)[0];if(DEF.includes(r))d++;else if(MID.includes(r))m++;else f++}return d+"-"+m+"-"+f}
+function pitch(svg,id){
+  svg.innerHTML="";
+  const d=el("defs",{},svg),pt=el("pattern",{id:"s"+id,width:104,height:30,patternUnits:"userSpaceOnUse"},d);
+  el("rect",{width:104,height:15,fill:"var(--pitch)"},pt);el("rect",{y:15,width:104,height:15,fill:"var(--pitch-2)"},pt);
+  el("rect",{width:104,height:150,fill:"url(#s"+id+")"},svg);
+  const g=el("g",{fill:"none",stroke:"var(--line)","stroke-width":.5},svg);
+  el("rect",{x:4,y:4,width:96,height:142},g);el("line",{x1:4,y1:75,x2:100,y2:75},g);el("circle",{cx:52,cy:75,r:11},g);
+  el("rect",{x:26,y:4,width:52,height:20},g);el("rect",{x:40,y:4,width:24,height:7},g);
+  el("rect",{x:26,y:126,width:52,height:20},g);el("rect",{x:40,y:139,width:24,height:7},g);
+}
+let club=0,preset=0,phase=0,timer=null,nodes=[];
+function drawBig(){
+  const svg=document.getElementById("big");pitch(svg,"b");nodes=[];
+  CLUBS[club].p.forEach((n,i)=>{
+    const g=el("g",{class:"pl"+(i===0?" gk":"")},svg);
+    el("circle",{class:"dot",r:4.6},g);
+    const c=el("text",{class:"code",y:1.2},g),t=el("text",{class:"nm",y:9},g);t.textContent=n;
+    nodes.push({g,c});
+  });
+  place();
+}
+function place(){
+  const c=CLUBS[club];
+  c.p.forEach((n,i)=>{const s=P(c,preset,phase,i);nodes[i].g.style.transform=`translate(${s[1]}px,${py(s[2])}px)`;nodes[i].c.textContent=s[0]});
+  document.querySelectorAll(".ph").forEach((b,i)=>b.setAttribute("aria-pressed",i===phase));
+  document.querySelectorAll(".pr").forEach((b,i)=>b.setAttribute("aria-pressed",i===preset));
+}
+function drawMini(){
+  const box=document.getElementById("three");box.innerHTML="";const c=CLUBS[club];
+  PH.forEach((name,k)=>{
+    const f=document.createElement("figure"),cap=document.createElement("figcaption");
+    cap.innerHTML=name+" <span>"+shape(c,preset,k)+"</span>";f.appendChild(cap);
+    const w=document.createElement("div");w.className="pitch";const svg=el("svg",{viewBox:"0 0 104 150",class:"mini",role:"img","aria-label":c.n+" "+name},w);f.appendChild(w);box.appendChild(f);
+    pitch(svg,"m"+k);
+    c.p.forEach((n,i)=>{const s=P(c,preset,k,i),o=P(c,preset,0,i),mv=k>0&&(s[0]!==o[0]||Math.abs(s[1]-o[1])+Math.abs(s[2]-o[2])>=14);
+      const g=el("g",{class:(i===0?"gk ":"")+(mv?"mv":""),transform:`translate(${s[1]},${py(s[2])})`},svg);
+      el("circle",{class:"dot",r:5.4},g);const t=el("text",{class:"code",y:1.4,style:"font-size:4px"},g);t.textContent=s[0];});
+  });
+}
+function drawCard(){
+  const c=CLUBS[club],s=c.s[preset],inf=INFO[c.n];
+  document.getElementById("card").innerHTML=
+   `<div><h2>${c.n}</h2><p class="mgr">${inf[0]} &middot; Preset ${PR[preset]}</p></div>
+    <dl class="shape">${PH.map((p,i)=>`<dt>${p}</dt><dd>${shape(c,preset,i)}</dd>`).join("")}</dl>
+    <dl class="set">${[["Style",s[0]],["Build-up",s[1]],["Pressing",s[2]],["Positioning",s[3]]].map(k=>`<div><dt>${k[0]}</dt><dd>${WORD[k[1]]}</dd></div>`).join("")}
+      <div><dt>Defensive line</dt><dd>${s[4]} of 10<div class="bar"><i style="width:${s[4]*10}%"></i></div></dd></div>
+      <div><dt>Compactness</dt><dd>${s[5]} of 10<div class="bar"><i style="width:${s[5]*10}%"></i></div></dd></div></dl>
+    <ul class="moves">${inf[1].map(m=>`<li>${m}</li>`).join("")}</ul>
+    <p class="status"><span class="pill">Installed</span>Join attack at corners: ${c.j.join(", ")}. The notes describe preset 1.</p>`;
+}
+function stop(){clearInterval(timer);timer=null;document.getElementById("play").textContent="Play"}
+function refresh(){place();drawCard();drawMini()}
+function setClub(i){club=i;preset=0;phase=0;stop();document.querySelectorAll(".tab").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));drawBig();drawCard();drawMini()}
+const tabs=document.getElementById("tabs");
+CLUBS.forEach((c,i)=>{const b=document.createElement("button");b.className="tab";b.textContent=c.n.replace("Manchester","Man");b.onclick=()=>setClub(i);tabs.appendChild(b)});
+const prs=document.getElementById("presets");
+PR.forEach((p,i)=>{const b=document.createElement("button");b.className="pr";b.textContent="Preset "+p;b.onclick=()=>{preset=i;refresh()};prs.appendChild(b)});
+const bar=document.getElementById("phasebar");
+PH.forEach((p,i)=>{const b=document.createElement("button");b.className="ph";b.textContent=p;b.onclick=()=>{stop();phase=i;place()};bar.appendChild(b)});
+const pb=document.createElement("button");pb.className="play";pb.id="play";pb.textContent="Play";
+pb.onclick=()=>{if(timer){stop();return}pb.textContent="Pause";phase=(phase+1)%3;place();timer=setInterval(()=>{phase=(phase+1)%3;place()},2200)};
+bar.appendChild(pb);
+setClub(0);
+</script>
+</body>
+</html>

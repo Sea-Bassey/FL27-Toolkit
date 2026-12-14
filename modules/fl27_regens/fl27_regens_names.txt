@@ -1,0 +1,160 @@
+; fl27_regens_names.txt: name banks for fl27_regens.lua
+; One [group] per naming culture. nations = the game's nationality numbers that use it (a nationality can
+; appear in one group only). A regen's given name and family name are drawn from his group's lists
+; (and, at db_share in fl27_regens.ini, from real players of his own nationality), never giving a name
+; a player already has.
+;   abbreviate = share of names shown as "J. Smith"     single = share of one-word names (from single)
+;   order = given_family (James Smith) or family_given (Lee Min-jun)
+; Add names freely: comma-separated, UTF-8. Lines starting with ; are comments.
+
+[english]
+nations = 204, 241, 232, 225, 214, 162, 166, 135, 110, 122
+abbreviate = 0.05
+first = James, Jack, Harry, Oliver, George, Charlie, Thomas, William, Alfie, Joshua, Daniel, Samuel, Joseph, Lewis, Ryan, Callum, Connor, Kieran, Liam, Jamie, Ben, Luke, Jordan, Nathan, Tyler, Mason, Reece, Jake, Owen, Ethan, Archie, Freddie, Louie, Max, Toby, Rhys, Dylan, Cameron, Aaron, Bradley, Kyle, Sean, Declan, Finn, Rory, Euan, Lachlan, Cole, Tom, Jayden, Marcus, Tyrese, Kai, Rico, Leon, Elliot, Harvey, Morgan, Brandon, Scott
+last = Smith, Jones, Taylor, Brown, Williams, Wilson, Johnson, Davies, Robinson, Wright, Thompson, Evans, Walker, White, Roberts, Green, Hall, Wood, Jackson, Clarke, Harris, Lewis, Turner, Hill, Cooper, Ward, Morris, King, Baker, Harrison, Morgan, Allen, Bennett, Carter, Mitchell, Palmer, Shaw, Lloyd, Hughes, Price, Phillips, Watson, Bailey, Kelly, Murphy, Campbell, Stewart, Fraser, Henderson, Grant, Doyle, Byrne, Gallagher, Brennan, Quinn, Barnes, Fletcher, Holloway, Ashworth, Kirby, Sutton, Hayes, Pearce, Barker, Chambers, Lawson, Marsh, Doherty, Whitaker, Gibbs, Reeves, Ellis, Dawson, Ferguson, McKenna
+
+[spanish]
+nations = 236, 192
+abbreviate = 0.02
+single = 0.10
+first = Pablo, Álvaro, Sergio, Javier, Daniel, Alejandro, Hugo, Mario, Adrián, Iker, Marcos, Rubén, Raúl, Diego, Carlos, Jorge, Iván, Víctor, Óscar, Alberto, Unai, Aitor, Asier, Jon, Mikel, Ander, Gorka, Xabi, Pol, Marc, Jordi, Arnau, Oriol, Joan, Gerard, Nico, Gonzalo, Fernando, Manuel, Antonio, Rodrigo, Samuel, Izan, Gavi, Lucas, Bruno, Martín, Héctor, Ismael, Fermín
+last = García, Fernández, González, Rodríguez, López, Martínez, Sánchez, Pérez, Gómez, Martín, Jiménez, Ruiz, Hernández, Díaz, Moreno, Muñoz, Álvarez, Romero, Alonso, Gutiérrez, Navarro, Torres, Domínguez, Vázquez, Ramos, Gil, Ramírez, Serrano, Blanco, Molina, Morales, Suárez, Ortega, Delgado, Castro, Ortiz, Rubio, Marín, Sanz, Núñez, Iglesias, Medina, Garrido, Cortés, Castillo, Santos, Lozano, Guerrero, Cano, Prieto, Méndez, Cruz, Calvo, Gallego, Vidal, León, Herrera, Márquez, Peña, Flores, Cabrera, Campos, Vega, Fuentes, Carrasco, Diez, Caballero, Reyes, Nieto, Aguilar, Pascual, Santana, Herrero, Lorenzo, Hidalgo, Montero, Ibáñez, Giménez, Ferrer, Durán, Etxeberria, Aranburu, Zubeldia, Puig, Soler
+
+[latin_spanish]
+nations = 144, 148, 152, 147, 124, 150, 149, 151, 153, 145, 112, 121, 128, 116, 119
+abbreviate = 0.02
+single = 0.03
+first = Juan, Santiago, Mateo, Matías, Sebastián, Nicolás, Tomás, Benjamín, Joaquín, Agustín, Facundo, Franco, Thiago, Valentín, Lautaro, Emiliano, Ezequiel, Maximiliano, Luciano, Gonzalo, Federico, Rodrigo, Cristian, Brian, Kevin, Jhon, Luis, Carlos, José, Miguel, Andrés, Felipe, Camilo, Esteban, Jefferson, Darwin, Brayan, Erick, Alexis, Héctor, Raúl, Diego, Alan, Germán, Gastón, Iván, Marcelo, Ignacio, Bruno, Julián
+last = González, Rodríguez, Gómez, Fernández, López, Díaz, Martínez, Pérez, Romero, Sosa, Álvarez, Torres, Ruiz, Ramírez, Flores, Benítez, Acosta, Medina, Herrera, Suárez, Aguirre, Giménez, Gutiérrez, Pereyra, Rojas, Molina, Castro, Ortiz, Silva, Núñez, Luna, Cabrera, Ríos, Morales, Godoy, Ledesma, Vera, Ojeda, Correa, Villalba, Cardozo, Ferreyra, Paredes, Quintero, Valencia, Mosquera, Zapata, Arias, Mina, Caicedo, Estupiñán, Valdez, Cáceres, Espinoza, Vargas, Mendoza, Salazar, Guzmán, Chávez, Montes, Lozano, Orozco, Fuentes, Barrios, Bustos, Mansilla, Ibarra, Quiroga, Sepúlveda, Bravo, Muñoz, Araya, Valenzuela
+
+[brazilian]
+nations = 146
+abbreviate = 0.0
+single = 0.30
+first = Gabriel, Lucas, Pedro, Matheus, Guilherme, Rafael, Felipe, João, Vinícius, Bruno, Gustavo, Leonardo, Thiago, Rodrigo, Diego, Caio, Vitor, Arthur, Igor, Luan, Kauã, Davi, Enzo, Murilo, Danilo, Douglas, Marcos, Wesley, Renan, Ygor, Wellington, Willian, Everton, Allan, Ruan, Kaio, Breno, Raphael, Henrique, Alisson, Fabrício, Jean, Paulo, Samuel, Rayan, Patrick
+last = Silva, Santos, Oliveira, Souza, Lima, Pereira, Ferreira, Costa, Rodrigues, Almeida, Nascimento, Carvalho, Araújo, Ribeiro, Gomes, Martins, Rocha, Barbosa, Melo, Cardoso, Teixeira, Moreira, Mendes, Freitas, Correia, Dias, Cavalcanti, Nunes, Pinto, Moura, Batista, Vieira, Monteiro, Campos, Fernandes, Andrade, Machado, Castro, Ramos, Sales, Lopes, Barros, Azevedo, Farias, Brito, Coelho, Peixoto, Siqueira, Matos, Guimarães, Magalhães, Paixão, Bezerra, Fontes, Prado
+single_names = Paulinho, Thiaguinho, Diguinho, Biel, Kaio Jorge, Yuri, Ramon, Luizinho, Zé Rafael, Zé Ricardo, Jajá, Lelê, Caio Paulista, Nenê, Carlinhos, Felipinho, Edu, Danielzinho, Renatinho
+
+[portuguese]
+nations = 228, 45, 51, 66, 43
+abbreviate = 0.02
+single = 0.08
+first = João, Rodrigo, Martim, Francisco, Afonso, Tomás, Duarte, Diogo, Rafael, Gonçalo, Tiago, Miguel, Pedro, Ricardo, Rúben, Nuno, Bernardo, André, Vítor, Fábio, Hugo, Bruno, Simão, Leonardo, Dinis, Henrique, Vasco, Renato, Nélson, Jorge, Hélder, Samuel, Carlos, Luís
+last = Silva, Santos, Ferreira, Pereira, Oliveira, Costa, Rodrigues, Martins, Jesus, Sousa, Fernandes, Gonçalves, Gomes, Lopes, Marques, Alves, Almeida, Ribeiro, Pinto, Carvalho, Teixeira, Moreira, Correia, Mendes, Nunes, Soares, Vieira, Monteiro, Cardoso, Rocha, Neves, Coelho, Cruz, Cunha, Pires, Ramos, Reis, Simões, Antunes, Fonseca, Matos, Leite, Tavares, Barbosa, Morais, Brandão, Semedo, Varela
+single_names = Tote, Beto, Paulinho, Toni, Rúben, Quim, Chiquinho, Bebé, Tó, Licá, Rafa, Neto, Kiko, Zeca
+
+[french]
+nations = 208, 220, 71, 120
+abbreviate = 0.03
+first = Lucas, Hugo, Théo, Nathan, Louis, Enzo, Mathis, Tom, Léo, Raphaël, Arthur, Jules, Maxime, Antoine, Alexandre, Baptiste, Clément, Quentin, Thomas, Valentin, Florian, Romain, Axel, Noah, Evan, Mattéo, Ilan, Rayan, Yanis, Adam, Malo, Corentin, Benjamin, Bastien, Loïc, Kévin, Jérémy, Warren, Lilian, Tanguy, Aurélien, Moussa, Ibrahima, Mamadou, Wesley, Junior
+last = Martin, Bernard, Dubois, Thomas, Robert, Richard, Petit, Durand, Leroy, Moreau, Laurent, Lefebvre, Michel, Garcia, David, Bertrand, Roux, Vincent, Fournier, Morel, Girard, André, Lefèvre, Mercier, Dupont, Lambert, Bonnet, François, Martinez, Legrand, Garnier, Faure, Rousseau, Blanc, Guérin, Muller, Henry, Roussel, Nicolas, Perrin, Morin, Mathieu, Clément, Gauthier, Dumont, Lopez, Fontaine, Chevalier, Robin, Masson, Sanchez, Gérard, Nguyen, Boyer, Denis, Lemaire, Duval, Joly, Gautier, Roger, Roche, Roy, Noël, Meyer, Lucas, Meunier, Jean, Perez, Marchand, Diaby, Koné, Camara, Traoré, Diallo, Sissoko
+
+[belgian_swiss]
+nations = 197, 238
+abbreviate = 0.03
+first = Lucas, Arthur, Louis, Noah, Jules, Adam, Victor, Liam, Mathis, Nathan, Thibaut, Kevin, Youri, Dries, Jan, Wout, Arne, Jens, Lander, Maxim, Siebe, Robbe, Senne, Jorne, Lars, Luca, Nico, Fabian, Silvan, Remo, Ruben, Cedric, Dimitri, Loïs, Charles, Hans, Zeno
+last = Peeters, Janssens, Maes, Jacobs, Mertens, Willems, Claes, Goossens, Wouters, De Smet, Dubois, Lambert, Dupont, Martin, Hermans, Vermeulen, Van den Berg, De Bruyne, De Ketelaere, Lambrechts, Pauwels, Desmet, Vandenbroucke, Müller, Meier, Schmid, Keller, Weber, Huber, Schneider, Meyer, Steiner, Fischer, Gerber, Brunner, Baumann, Frei, Zimmermann, Moser, Widmer, Wyss, Zbinden, Graf
+
+[west_africa_french]
+nations = 83, 56, 73, 65, 50, 55, 62, 91, 46, 98
+abbreviate = 0.05
+first = Moussa, Ibrahima, Mamadou, Cheikh, Abdoulaye, Ousmane, Souleymane, Boubacar, Amadou, Lamine, Pape, Idrissa, Yves, Franck, Jean-Philippe, Sébastien, Christian, Junior, Arnaud, Eric, Simon, Didier, Hamed, Yacouba, Adama, Drissa, Aliou, Bakary, Habib, Mohamed, Oumar, Alassane, Karim, Kader, Fodé, Sékou, Lassana, Yaya, Kouadio, Seydou, Mahamadou
+last = Diallo, Traoré, Koné, Coulibaly, Diop, Ndiaye, Sarr, Ba, Fall, Cissé, Camara, Touré, Keita, Sylla, Diarra, Konaté, Doumbia, Bamba, Kouassi, Yao, Kouamé, Konan, Niang, Faye, Dieng, Seck, Thiam, Badji, Mbaye, Kébé, Dao, Sawadogo, Ouédraogo, Diabaté, Fofana, Bah, Barry, Soumah, Bangoura, Doumbouya, Sidibé, Tall, Ndour, Gomis, Sagna, Kamara, Djiré, Yattara, Kouyaté, Dramé, Sakho, Cissokho, Gassama
+
+[west_africa_english]
+nations = 80, 64, 63
+abbreviate = 0.03
+first = Samuel, Victor, Emmanuel, Chidera, Chukwuemeka, Ikechukwu, Oluwaseun, Ademola, Ahmed, Kelechi, Wilfred, Alex, Moses, Joshua, Daniel, Peter, Tochukwu, Chinedu, Obinna, Uche, Taiwo, Kehinde, Tunde, Bright, Sunday, Godwin, Promise, Gift, Michael, Felix, Kwame, Kofi, Kwabena, Yaw, Kojo, Abdul, Mohammed, Inaki, Jordan, Thomas, Ebenezer, Isaac, Richmond, Ernest, Mubarak, Caleb, Osman, Ibrahim, Fisayo, Calvin
+last = Okonkwo, Eze, Nwosu, Okoye, Obi, Nwankwo, Adeyemi, Adebayo, Ogunleye, Balogun, Bassey, Ajayi, Akinola, Babatunde, Ogbonna, Uzoho, Amartey, Mensah, Boateng, Asante, Owusu, Osei, Agyemang, Opoku, Appiah, Acheampong, Darko, Badu, Sarpong, Fosu, Amoah, Antwi, Ansah, Danso, Ogunbiyi, Adeleke, Ojo, Bello, Musa, Abubakar, Yusuf, Okeke, Chukwu, Nnamdi, Amadi, Ugwu, Asamoah, Kyei, Nkansah, Quaye, Tetteh, Addo
+
+[east_south_africa]
+nations = 67, 93, 94, 95, 87, 90, 86
+abbreviate = 0.03
+first = Joseph, Michael, Enock, Kennedy, Tendai, Percy, Themba, Sipho, Thabo, Lyle, Ronwen, Bongani, Simon, Victor, Brian, Dennis, Erick, Collins, Ayub, Jonah, Allan, Emmanuel, Steven, Godfrey, Benson, Clement, Elias, Kelvin, Austin, Moses, Daniel
+last = Banda, Phiri, Mwila, Musonda, Zulu, Ncube, Moyo, Dube, Sibanda, Nyathi, Mhlanga, Nkosi, Dlamini, Mokoena, Mbatha, Khumalo, Ndlovu, Shabalala, Tau, Williams, Omondi, Otieno, Ochieng, Mugisha, Okello, Kamau, Mwangi, Njoroge, Odhiambo, Wafula, Kiprotich, Ssemakula, Kizito, Mutasa, Chirwa, Mulenga, Kapembwa, Sithole, Mkhize, Mabaso, Masilela, Ngcobo, Nyirenda, Juma, Mrisho
+
+[arabic]
+nations = 31, 30, 12, 14, 28, 34, 17, 2, 26, 39, 19, 58
+abbreviate = 0.02
+first = Mohammed, Ahmed, Abdullah, Abdulrahman, Ali, Omar, Khalid, Faisal, Saud, Salem, Fahad, Nasser, Hassan, Hussein, Yousef, Ibrahim, Hamza, Ziad, Mustafa, Karim, Tariq, Sultan, Turki, Abdulaziz, Majed, Musab, Rayan, Firas, Mahmoud, Amr, Mostafa, Marwan, Hatem, Bassam, Nawaf, Saleh, Waleed, Anas
+last = Al Dawsari, Al Shahrani, Al Faraj, Al Ghannam, Al Bulaihi, Al Amri, Al Malki, Al Qahtani, Al Hamdan, Al Najei, Al Breik, Al Yami, Al Harbi, Al Otaibi, Al Mutairi, Al Rashidi, Al Hajri, Al Haydos, Hassan, Al Rawi, Al Taamari, Bany Yaseen, Abu Ali, Al Somah, Hamdi, Fayed, Matar, Khalil, Saad, Mansour, Haddad, Al Saadi, Al Shammari, Al Zahrani, Al Ghamdi, Al Anazi, Al Juhani, Al Sulaiti, Al Kuwari, Al Marri, Al Nuaimi, Al Hashimi, Haidar, Jaber, Hamdan, Darwish, Barakat, Sabbagh, Khoury, Awad, Al Balushi
+
+[maghreb]
+nations = 76, 44, 92
+abbreviate = 0.02
+first = Sofiane, Youssef, Amine, Ismaël, Bilal, Ilias, Brahim, Selim, Zakaria, Saïd, Aïssa, Houssem, Rayan, Yacine, Mehdi, Nabil, Walid, Adel, Montassar, Ellyes, Hannibal, Anis, Wahbi, Hamza, Mohamed, Karim, Fares, Ayyoub, Chadi, Ilyes, Badredine, Farid, Mounir
+last = Bensebaini, Aït Nouri, Ben Romdhane, Diaz, Ait Boudlal, El Khannouss, Benali, Bouzid, Haddad, Mansouri, Belkacem, Saidi, Amrani, Idrissi, Alaoui, Benjelloun, Tazi, Chraibi, Bennani, Berrada, Lahlou, El Fassi, Bakkali, Ouazzani, Boukhari, Hamdi, Trabelsi, Jebali, Ayari, Gharbi, Mejri, Bouaziz, Khelifi, Zitouni, Meziane, Larbi, Boudjema, Cherif, Amari, Rahmani, Benyahia, Kaci, Ferhat, Belabbes, Hamidi, Saadi
+
+[italian]
+nations = 215, 231, 222
+abbreviate = 0.02
+first = Lorenzo, Leonardo, Francesco, Alessandro, Andrea, Mattia, Gabriele, Riccardo, Tommaso, Edoardo, Federico, Matteo, Giuseppe, Antonio, Marco, Luca, Davide, Simone, Nicolò, Giacomo, Samuele, Pietro, Filippo, Christian, Daniele, Stefano, Gianluca, Giorgio, Manuel, Sandro, Fabio, Ciro, Gennaro, Salvatore, Vincenzo, Alberto
+last = Rossi, Russo, Ferrari, Esposito, Bianchi, Romano, Colombo, Ricci, Marino, Greco, Bruno, Gallo, Conti, De Luca, Mancini, Costa, Giordano, Rizzo, Lombardi, Moretti, Barbieri, Fontana, Santoro, Mariani, Rinaldi, Caruso, Ferrara, Galli, Martini, Leone, Longo, Gentile, Martinelli, Vitale, Lombardo, Serra, Coppola, De Santis, D'Angelo, Marchetti, Parisi, Villa, Conte, Ferraro, Fabbri, Bianco, Marini, Grasso, Valentini, Messina, Sala, De Angelis, Gatti, Pellegrini, Palumbo, Sanna, Farina, Rizzi, Monti, Cattaneo, Morelli, Amato, Silvestri, Mazza, Testa, Grassi, Pellegrino, Carbone, Giuliani, Benedetti, Barone, Rossetti, Caputo, Montanari, Guerra, Palmieri, Bernardi, Martino, Fiore, De Rosa
+
+[german]
+nations = 210, 194, 218
+abbreviate = 0.02
+first = Lukas, Leon, Finn, Jonas, Paul, Luis, Felix, Maximilian, Elias, Noah, Ben, Tim, Jan, Niklas, Florian, Julian, Moritz, Kevin, Marco, Timo, Kai, Joshua, Nico, Robin, Philipp, Sebastian, Tobias, Fabian, Dominik, David, Simon, Marcel, Stefan, Christoph, Konstantin, Malick, Yann, Aleksandar, Karim, Armel, Thilo, Benedikt, Oliver
+last = Müller, Schmidt, Schneider, Fischer, Weber, Meyer, Wagner, Becker, Schulz, Hoffmann, Schäfer, Koch, Bauer, Richter, Klein, Wolf, Schröder, Neumann, Schwarz, Zimmermann, Braun, Krüger, Hofmann, Hartmann, Lange, Schmitt, Werner, Schmitz, Krause, Meier, Lehmann, Schmid, Schulze, Maier, Köhler, Herrmann, König, Walter, Mayer, Huber, Kaiser, Fuchs, Peters, Lang, Scholz, Möller, Weiß, Jung, Hahn, Schubert, Vogel, Friedrich, Keller, Günther, Frank, Berger, Winkler, Roth, Beck, Lorenz, Baumann, Franke, Albrecht, Schuster, Ludwig, Böhm, Winter, Kraus, Martin, Schumacher, Krämer, Vogt, Stein, Jäger, Otto, Sommer, Groß, Seidel, Heinrich
+
+[dutch]
+nations = 224, 140
+abbreviate = 0.05
+first = Daan, Sem, Lucas, Levi, Finn, Luuk, Milan, Jesse, Bram, Thijs, Lars, Ruben, Stijn, Tim, Bas, Jordy, Joey, Kenneth, Jerdy, Xavi, Ryan, Quinten, Brian, Mats, Teun, Thom, Jens, Wout, Sven, Koen, Calvin, Devyne, Justin, Denzel, Micky, Noa, Jorrel, Owen, Mitchel, Rick, Dirk, Niels
+last = de Jong, Jansen, de Vries, van den Berg, van Dijk, Bakker, Janssen, Visser, Smit, Meijer, de Boer, Mulder, de Groot, Bos, Vos, Peters, Hendriks, van Leeuwen, Dekker, Brouwer, de Wit, Dijkstra, Smits, de Graaf, van der Meer, van der Linden, Kok, Jacobs, de Haan, Vermeulen, van den Heuvel, van der Veen, van den Broek, de Bruijn, de Bruin, van der Heijden, Schouten, van Beek, Willems, van Vliet
+
+[nordic]
+nations = 203, 237, 226, 213, 206
+abbreviate = 0.05
+first = William, Oliver, Noah, Emil, Lucas, Victor, Magnus, Mathias, Jonas, Oscar, Viktor, Elias, Hugo, Axel, Isak, Ludvig, Filip, Anton, Erik, Gustav, Kristoffer, Sander, Martin, Andreas, Jørgen, Ola, Mads, Rasmus, Christian, Kasper, Joachim, Jesper, Albert, Sigurd, Aron, Hákon, Jóhann
+last = Jensen, Nielsen, Hansen, Pedersen, Andersen, Christensen, Larsen, Sørensen, Rasmussen, Jørgensen, Petersen, Madsen, Kristensen, Olsen, Thomsen, Poulsen, Johansson, Andersson, Karlsson, Nilsson, Eriksson, Larsson, Olsson, Persson, Svensson, Gustafsson, Pettersson, Lindqvist, Lindgren, Berg, Johansen, Haugen, Berge, Bakke, Strand, Solberg, Nygaard, Moen, Dahl, Lie, Isaksen, Jónsson, Thorsteinsson, Gunnarsson
+
+[slavic_south]
+nations = 47, 200, 198, 235, 221
+abbreviate = 0.03
+first = Luka, Marko, Nikola, Stefan, Aleksandar, Filip, Lazar, Dušan, Nemanja, Vanja, Andrija, Strahinja, Veljko, Mateo, Ivan, Josip, Ante, Mario, Domagoj, Lovro, Petar, Marin, Bruno, Kristijan, Edin, Amar, Ermedin, Benjamin, Jan, Žan, Jaka, Tim, Eljif, Bojan, Darko, Dejan, Miloš, Sergej, Uroš, Igor
+last = Jovanović, Petrović, Nikolić, Marković, Đorđević, Stojanović, Ilić, Stanković, Pavlović, Milošević, Savić, Mitrović, Lukić, Gudelj, Kostić, Živković, Babić, Šutalo, Vušković, Sučić, Baturina, Dedić, Nikolov, Stojkovski, Musliu, Velkovski, Popović, Radović, Kovačević, Simić, Vuković, Bošković, Đukić, Ristić, Todorović, Jakovljević, Marić, Knežević, Horvat, Jurić, Kralj, Grgić, Vidović, Begić, Hodžić, Mehmedović, Krajnc, Zupan, Kos, Hasani, Ristovski
+
+[slavic_west]
+nations = 227, 202, 234
+abbreviate = 0.02
+first = Jakub, Kacper, Szymon, Mateusz, Bartosz, Michał, Piotr, Kamil, Łukasz, Przemysław, Sebastian, Wojciech, Krzysztof, Jan, Filip, Adam, Tomáš, Lukáš, Ondřej, Matěj, Vojtěch, David, Martin, Patrik, Vladimír, Antonín, Milan, Marek, Peter, Stanislav, Dávid, Róbert, Ivan, Juraj, Tomasz, Karol, Nicola, Oskar, Igor, Dominik
+last = Nowak, Kowalski, Wiśniewski, Wójcik, Kowalczyk, Kamiński, Zieliński, Szymański, Woźniak, Dąbrowski, Kozłowski, Jankowski, Mazur, Kwiatkowski, Krawczyk, Grabowski, Pawłowski, Michalski, Novák, Svoboda, Novotný, Dvořák, Černý, Procházka, Kučera, Veselý, Horák, Němec, Horváth, Kováč, Varga, Tóth, Nagy, Baláž
+
+[slavic_east]
+nations = 230, 239, 196, 216
+abbreviate = 0.02
+first = Aleksandr, Dmitri, Maksim, Ivan, Artem, Nikita, Mikhail, Daniil, Kirill, Andrei, Sergei, Alexei, Roman, Pavel, Anton, Vladislav, Igor, Oleksandr, Vitaliy, Viktor, Andriy, Ruslan, Bogdan, Taras, Yaroslav, Georgiy, Danylo, Serhiy, Denys, Vladyslav, Stanislav, Valeriy, Yuriy, Artur, Timur
+last = Ivanov, Smirnov, Kuznetsov, Popov, Vasiliev, Petrov, Sokolov, Mikhailov, Novikov, Fedorov, Morozov, Volkov, Alekseev, Lebedev, Semenov, Egorov, Pavlov, Kozlov, Stepanov, Nikolaev, Orlov, Sobolev, Barinov, Karpin, Kovalenko, Bondarenko, Tkachenko, Kravchenko, Oliynyk, Shevchuk, Polishchuk, Lysenko, Marchenko
+
+[turkish]
+nations = 190, 195
+abbreviate = 0.02
+first = Mehmet, Mustafa, Ahmet, Ali, Hüseyin, Hasan, İbrahim, Murat, Emre, Burak, Cengiz, Hakan, Kerem, Barış, Zeki, Salih, Mert, Kaan, Can, Semih, Enes, Efe, Yusuf, Eren, Halil, Oğuz, Doğan, Tolga
+last = Yılmaz, Kaya, Demir, Şahin, Çelik, Yıldız, Yıldırım, Öztürk, Aydın, Özdemir, Arslan, Doğan, Kılıç, Aslan, Çetin, Kara, Koç, Kurt, Özkan, Şimşek, Polat, Erdoğan, Ayhan, Akgün, Özcan, Müldür, Aksoy, Bulut, Keskin, Ateş, Tekin, Uçar, Erdem, Acar, Ekinci, Karaca
+
+[greek]
+nations = 211, 201
+abbreviate = 0.02
+first = Giorgos, Konstantinos, Dimitrios, Nikolaos, Ioannis, Christos, Vasilis, Athanasios, Panagiotis, Michalis, Evangelos, Stefanos, Charalampos, Anastasios, Kostas, Petros, Lazaros, Andreas, Theodoros, Fotis, Marios, Stelios, Sotiris, Alexandros, Pantelis, Manolis, Apostolos, Thanasis, Savvas, Kyriakos
+last = Papadopoulos, Papadakis, Georgiou, Nikolaidis, Pappas, Oikonomou, Vlachos, Makris, Dimitriou, Konstantinidis, Ioannidis, Karagiannis, Alexiou, Christodoulou, Vagiannidis, Rota, Chatzigiovanis, Andreou, Panagiotou, Gavriel, Charalambous, Papageorgiou, Antoniou, Athanasiou, Karamanlis, Michailidis, Vasileiou, Panagiotopoulos, Sideris, Kyriakidis, Stavrou, Tsiolis, Zografos, Galanis, Lekkas
+
+[japanese]
+nations = 13
+abbreviate = 0.0
+first = Haruto, Yuto, Sota, Riku, Kaito, Ren, Hinata, Yamato, Takumi, Kota, Daichi, Shota, Ryota, Kenta, Yuki, Junya, Ko, Hiroki, Keito, Reo, Koki, Yuma, Kazuki, Shuto, Tsuyoshi, Mao, Kosei, Hayato, Taiga
+last = Sato, Suzuki, Takahashi, Tanaka, Watanabe, Ito, Yamamoto, Nakamura, Kobayashi, Kato, Yoshida, Yamada, Sasaki, Yamaguchi, Matsumoto, Inoue, Kimura, Hayashi, Shimizu, Yamazaki, Mori, Abe, Ikeda, Hashimoto, Ishikawa, Ogawa, Okada, Hasegawa, Fujita, Maeda, Morita, Nakayama, Sugawara, Taniguchi, Asano, Kawabe
+
+[korean]
+nations = 16, 15
+abbreviate = 0.0
+order = family_given
+first = Min-jun, Seo-jun, Do-yun, Ye-jun, Si-woo, Ha-jun, Ji-ho, Joo-won, Hyun-woo, Ji-hoon, Jae-sung, Seung-ho, Jun-ho, Tae-hwan, Dong-gyeong, Chang-hoon, Jin-su, Seol-young, Hyeon-gyu, Ji-soo, Jun-hyeok, Sang-ho
+last = Kim, Lee, Park, Choi, Jung, Kang, Cho, Yoon, Jang, Lim, Han, Oh, Seo, Shin, Kwon, Hwang, Ahn, Song, Hong, Yang, Jeon, Ko, Moon, Son, Bae, Baek, Heo, Nam, Ri, Jeong
+
+[chinese]
+nations = 7, 8
+abbreviate = 0.0
+order = family_given
+first = Wei, Lei, Hao, Yu, Jie, Tao, Peng, Bo, Chen, Long, Tianyi, Haoran, Zihao, Yuxuan, Junjie, Wenjun, Shihao, Yifan, Jinghang, Xiaobin, Lin, Kai, Ming, Qiang, Feng, Rui
+last = Wang, Li, Zhang, Liu, Chen, Yang, Huang, Zhao, Wu, Zhou, Xu, Sun, Ma, Zhu, Hu, Guo, He, Lin, Gao, Luo, Zheng, Liang, Xie, Song, Tang, Han, Feng, Deng, Cao, Wei

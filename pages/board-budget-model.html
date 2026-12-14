@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL27 Board Budget Model</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d2433; --muted: #6a7182; --line: #e2e0d8;
+    --accent: #1f6f5c; --accent-soft: #e3f1ec; --warn: #b4572e; --warn-soft: #f8e9e1; --gold: #a07a1b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171d; --panel: #1c2028; --ink: #e8eaf0; --muted: #9aa1b2; --line: #2c313c;
+            --accent: #5cc4a6; --accent-soft: #1d3530; --warn: #e48a62; --warn-soft: #3a261d; --gold: #d8b04a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  select, input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .checks { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; }
+  .checks label { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink); }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .tile { border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); }
+  .tile.neg { background: var(--warn-soft); }
+  .tile .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tile .v { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile.neg .v { color: var(--warn); }
+  .tile .v.pos { color: var(--accent); }
+  .steps { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .steps td { padding: 7px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+  .steps td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
+  .steps .why { color: var(--muted); font-size: 13px; }
+  .chart { margin-top: 18px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .tests { margin-top: 20px; }
+  .tests table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tests th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .tests td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pass { color: var(--accent); font-weight: 700; }
+  .fail { color: var(--warn); font-weight: 700; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--muted); }
+  .rules { margin-top: 20px; font-size: 14px; }
+  .rules li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>FL27 Board Budget Model</h1>
+  <p class="sub">What the board gives your club each 1 July, worked out exactly as <code>fl27_budget.lua</code> v4 does it: a base grant for a club of your size, scaled by how the season went against expectations, board mood and a war-chest limit. Change the season below and watch the grant move. The test cases at the bottom replay real reports from your careers.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your season</h2>
+      <div class="row">
+        <div>
+          <label for="tier">Club tier</label>
+          <select id="tier">
+            <option value="95">Elite (95M)</option>
+            <option value="48">Major (48M)</option>
+            <option value="26" selected>Minor (26M)</option>
+            <option value="10">Lower (10M)</option>
+            <option value="2.5">Small (2.5M)</option>
+          </select>
+        </div>
+        <div>
+          <label for="league">League</label>
+          <select id="league">
+            <option value="1.15|0">England 1 (x1.15)</option>
+            <option value="0.75|1" selected>England 2 (x0.75)</option>
+            <option value="1.0|0">Spain 1 (x1.0)</option>
+            <option value="0.6|1">Spain 2 (x0.6)</option>
+            <option value="0.8|0">Germany 1 (x0.8)</option>
+            <option value="0.8|0">Italy 1 (x0.8)</option>
+            <option value="0.6|1">Italy 2 (x0.6)</option>
+            <option value="0.8|0">France 1 (x0.8)</option>
+            <option value="0.6|1">France 2 (x0.6)</option>
+            <option value="0.6|0">Other (x0.6)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="n">Clubs in league</label><input id="n" type="number" min="4" max="30" value="24"></div>
+        <div><label for="budget">Budget left (&euro;M)</label><input id="budget" type="number" min="0" step="0.1" value="69"></div>
+      </div>
+      <div class="row">
+        <div><label for="exp">Expected finish</label><input id="exp" type="number" min="1" value="19"></div>
+        <div><label for="pos">Actual finish</label><input id="pos" type="number" min="1" value="7"></div>
+      </div>
+      <div class="checks">
+        <label><input id="promo" type="checkbox"> Promoted</label>
+        <label><input id="releg" type="checkbox"> Relegated</label>
+        <label><input id="sacked" type="checkbox"> Sacked or moved</label>
+      </div>
+      <label for="gen">Board generosity</label>
+      <select id="gen"><option value="0.75">Strict (x0.75)</option><option value="1" selected>Normal (x1.00)</option><option value="1.25">Generous (x1.25)</option></select>
+      <label for="sal">Wage room share</label>
+      <select id="sal"><option value="0.15">15%</option><option value="0.2">20%</option><option value="0.25" selected>25%</option><option value="0.3">30%</option></select>
+      <label for="swing">Owners' money this year (random each season, 0.85 to 1.15): <b id="swingv">1.00</b></label>
+      <input id="swing" type="range" min="0.85" max="1.15" step="0.01" value="1.00">
+      <label for="event">Club event (8% chance each)</label>
+      <select id="event"><option value="1" selected>None</option><option value="1.25">New investment (x1.25)</option><option value="0.7">Belt-tightening (x0.70)</option></select>
+      <label for="mood">Board mood (random each season, 0.80 to 1.05): <b id="moodv">0.90</b></label>
+      <input id="mood" type="range" min="0.80" max="1.05" step="0.01" value="0.90">
+      <div class="hint">Cuts use 2 minus mood, so a grumpy board cuts harder.</div>
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+        <button data-preset="bolton">Bolton 2029/30</button>
+        <button data-preset="qpr">QPR 2027/28</button>
+        <button data-preset="psg">PSG title</button>
+        <button data-preset="madrid">Rich club, 3rd</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The board's verdict</h2>
+      <div class="big">
+        <div class="tile" id="t1"><div class="k">Transfer budget</div><div class="v" id="grant">+0.0M</div><div class="hint" id="after"></div></div>
+        <div class="tile"><div class="k">Salary budget</div><div class="v pos" id="salary">+0.0M</div><div class="hint">share x base x (multiplier - 1): grows only when you beat expectations</div></div>
+      </div>
+      <table class="steps" id="steps"></table>
+      <div class="chart">
+        <svg id="curve" viewBox="0 0 640 220" width="100%" role="img" aria-label="Multiplier by places above or below expectation"></svg>
+        <div class="hint">Multiplier by places above or below expectation, on a 20-club scale. Solid: v3 (now). Dashed: the old v2 curve. The dot is your season.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card tests">
+    <h2>Test cases: real reports replayed through this model</h2>
+    <table id="tests"></table>
+    <p class="note">The reports were written under the old v1/v2 rules, so the model replays them with those rules to prove the formulas match; the last column shows what the same season pays under v3. Each row feeds the inputs from a report the module wrote in your careers (or the offline test of 11 Nov) into the same formulas and compares the result. The module's own Lua multiplier was also checked against this model on 5,000 random seasons with no differences.</p>
+  </div>
+
+  <div class="card rules">
+    <h2>The rules in one place</h2>
+    <ul>
+      <li><b>Base grant</b> = about a real club's yearly <i>net</i> transfer spend for your tier (sales money comes on top, from the game) x league factor: elite 95, major 48, minor 26, lower 10, small 2.5 (Premier League x1.15). Tier = the median tier of the 5 CPU clubs with the squads most like yours.</li>
+      <li><b>Randomness:</b> owners' money swings x0.85 to 1.15 each season; 8% chance of new investment (x1.25), 8% of belt-tightening (x0.70); plus board mood.</li>
+      <li><b>Expected finish</b> = your best-11 rank in your league when the season starts.</li>
+      <li><b>Above expectations:</b> 1 + 0.5 x (places / 10)², at most 1.5 (10 places above on a 20-club scale).</li>
+      <li><b>Below:</b> 1 minus 0.2 per place, reaching 0 at 5 places; then minus 0.15 per extra place (money taken), at worst minus 0.75.</li>
+      <li><b>Title +0.05, promotion +0.1</b> (cap 1.5) and a promotion bonus of one base grant of the new league. <b>Relegation:</b> at most minus 0.5. <b>Sacked or moved:</b> nothing.</li>
+      <li><b>War chest:</b> full grant while the budget left is under 1x base, shrinking to 10% of the grant at 2x base and beyond.</li>
+      <li><b>Wage room:</b> the salary budget moves by 25% of base x (multiplier - 1): an expected season leaves it alone, beating expectations adds, a bad season trims. A budget never goes below zero.</li>
+      <li><b>Generosity</b> (overlay): the whole grant x 0.75, 1.00 or 1.25. All amounts in euros, like the game.</li>
+      <li>Added on top of what is left, on the first day of July, once per season (<code>write = yes</code>, or ON on the Sider overlay page).</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// v3 rules (16 Nov): gentler curve, earlier war chest, wage room tied to performance
+const V3 = { aboveMax: 0.5, abovePlaces: 10, cap: 1.5, belowStep: 0.2, belowFree: 5, cutStep: 0.15, cutMax: 0.75,
+  titleBonus: 0.05, promoBonus: 0.1, relegCut: 0.5, chestStart: 1.0, chestEnd: 2.0, chestFloor: 0.10, salaryShare: 0.25, salaryRule: "perf" };
+// v1/v2 rules: the ones the real reports below were written with
+const V1 = { aboveMax: 0.75, abovePlaces: 10, cap: 1.75, belowStep: 0.2, belowFree: 5, cutStep: 0.15, cutMax: 0.75,
+  titleBonus: 0.1, promoBonus: 0.1, relegCut: 0.5, chestStart: 1.5, chestEnd: 2.5, chestFloor: 0.10, salaryShare: 0.30, salaryRule: "grant" };
+let C = V3;
+const LEAGUE_TOP = { "0.75": 1.15, "0.6": 1.0 };  // promotion target factor for England 2 and the other second divisions
+
+function multiplier(exp, pos, n, champ, promo, releg) {
+  const places = (exp - pos) * 20 / n;
+  let m;
+  if (places >= 0) { const x = Math.min(1, places / C.abovePlaces); m = 1 + C.aboveMax * x * x; }
+  else { const w = -places; m = w <= C.belowFree ? 1 - C.belowStep * w : Math.max(-C.cutMax, -C.cutStep * (w - C.belowFree)); }
+  if (champ) m += C.titleBonus;
+  if (promo) m += C.promoBonus;
+  if (releg) m = Math.min(m, -C.relegCut);
+  return { m: Math.min(m, C.cap), places };
+}
+
+function model(s, rules) {
+  const prev = C; C = rules || V3;
+  try { return modelWith(s); } finally { C = prev; }
+}
+function modelWith(s) {
+  const steps = [];
+  if (s.sacked) return { grant: 0, salary: 0, steps: [["Sacked or moved", "The board pays nothing to a manager who left", "0"]], places: 0, m: 0 };
+  const gen = s.gen || 1;
+  const base = s.tier * s.lf * gen;
+  steps.push(["Base grant", `tier ${s.tier}M x league ${s.lf.toFixed(2)}${gen !== 1 ? " x generosity " + gen.toFixed(2) : ""}`, base.toFixed(1) + "M"]);
+  const { m, places } = multiplier(s.exp, s.pos, s.n, s.pos === 1, s.promo, s.releg);
+  const tags = [s.pos === 1 ? "champions +0.1" : "", s.promo ? "promoted +0.1" : "", s.releg ? "relegated, at most -0.5" : ""].filter(Boolean).join(", ");
+  steps.push(["Performance", `finished ${s.pos} of ${s.n}, expected ${s.exp}: ${places >= 0 ? "+" : ""}${places.toFixed(1)} places (20-club scale)${tags ? "; " + tags : ""}`, "x" + m.toFixed(2)]);
+  let grant;
+  if (m >= 0) {
+    const lo = C.chestStart * base, hi = C.chestEnd * base;
+    let chest = 1;
+    if (s.budget > lo) chest = 1 - (1 - C.chestFloor) * Math.min(1, (s.budget - lo) / (hi - lo));
+    steps.push(["Board mood", "random each season", "x" + s.mood.toFixed(2)]);
+    steps.push(["War chest", `budget ${s.budget.toFixed(1)}M; full below ${lo.toFixed(0)}M, 10% from ${hi.toFixed(0)}M`, "x" + chest.toFixed(2)]);
+    const sw = (s.swing || 1) * (s.event || 1);
+    if (sw !== 1) steps.push(["Owners' money", s.event && s.event !== 1 ? (s.event > 1 ? "random swing, new investment" : "random swing, belt-tightening") : "random swing this year", "x" + sw.toFixed(2)]);
+    grant = base * m * s.mood * chest * sw;
+  } else {
+    const cm = 2 - s.mood;
+    steps.push(["Board mood on a cut", "2 minus mood", "x" + cm.toFixed(2)]);
+    grant = Math.max(-s.budget, base * m * cm);
+    if (base * m * cm < -s.budget) steps.push(["Floor", "a cut never takes the budget below zero", "-" + s.budget.toFixed(1) + "M"]);
+  }
+  if (s.promo) {
+    const newLf = LEAGUE_TOP[String(s.lf)] || s.lf;
+    const pg = s.tier * newLf * gen * 1.0 * s.mood;
+    steps.push(["Promotion bonus", `one base grant of the new league (x${newLf})`, "+" + pg.toFixed(1) + "M"]);
+    grant += pg;
+  }
+  const share = s.sal || C.salaryShare;
+  const salary = C.salaryRule === "grant" ? (grant > 0 ? grant * C.salaryShare : 0)
+    : share * base * (m - 1) * (m >= 1 ? s.mood : 2 - s.mood);
+  if (C.salaryRule !== "grant") steps.push(["Wage room", `${Math.round(share * 100)}% of base x (multiplier - 1)`, (salary >= 0 ? "+" : "") + salary.toFixed(1) + "M"]);
+  return { grant, salary, steps, places, m };
+}
+
+const $ = id => document.getElementById(id);
+function read() {
+  const [lf, second] = $("league").value.split("|");
+  return { tier: +$("tier").value, lf: +lf, second: second === "1", n: +$("n").value, budget: +$("budget").value,
+    exp: +$("exp").value, pos: +$("pos").value, promo: $("promo").checked, releg: $("releg").checked,
+    sacked: $("sacked").checked, mood: +$("mood").value, gen: +$("gen").value, sal: +$("sal").value, swing: +$("swing").value, event: +$("event").value };
+}
+const fmt = v => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(1) + "M";
+
+function drawCurve(cur) {
+  const W = 640, H = 220, L = 44, R = 12, T = 12, B = 30;
+  const xs = p => L + (p + 15) / 25 * (W - L - R), ys = m => T + (1.85 - m) / 2.7 * (H - T - B);
+  let d = "";
+  let d1 = "";
+  for (let p = -15; p <= 10.001; p += 0.25) {
+    d += (d ? "L" : "M") + xs(p).toFixed(1) + "," + ys(multiplier(15 + p, 15, 20).m).toFixed(1);
+    const keep = C; C = V1; d1 += (d1 ? "L" : "M") + xs(p).toFixed(1) + "," + ys(multiplier(15 + p, 15, 20).m).toFixed(1); C = keep;
+  }
+  let g = "";
+  for (const m of [1.75, 1, 0, -0.75]) g += `<line x1="${L}" x2="${W - R}" y1="${ys(m)}" y2="${ys(m)}" stroke="var(--line)"/><text x="${L - 6}" y="${ys(m) + 4}" text-anchor="end">${m}</text>`;
+  for (const p of [-15, -10, -5, 0, 5, 10]) g += `<text x="${xs(p)}" y="${H - 10}" text-anchor="middle">${p > 0 ? "+" + p : p}</text>`;
+  const cp = Math.max(-15, Math.min(10, cur.places)), cm = Math.max(-0.75, Math.min(1.85, cur.m));
+  $("curve").innerHTML = g + `<line x1="${xs(0)}" x2="${xs(0)}" y1="${T}" y2="${H - B}" stroke="var(--line)" stroke-dasharray="3 3"/>` +
+    `<path d="${d1}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+    `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>` +
+    `<circle cx="${xs(cp)}" cy="${ys(cm)}" r="6" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>`;
+}
+
+function render() {
+  const s = read();
+  $("moodv").textContent = s.mood.toFixed(2);
+  $("swingv").textContent = s.swing.toFixed(2);
+  const r = model(s);
+  $("grant").textContent = fmt(r.grant);
+  $("grant").className = "v" + (r.grant >= 0 ? " pos" : "");
+  $("t1").className = "tile" + (r.grant < 0 ? " neg" : "");
+  $("after").textContent = `budget ${s.budget.toFixed(1)}M becomes ${(s.budget + r.grant).toFixed(1)}M`;
+  $("salary").textContent = fmt(r.salary);
+  $("steps").innerHTML = r.steps.map(([a, b, c]) => `<tr><td><b>${a}</b><div class="why">${b}</div></td><td>${c}</td></tr>`).join("");
+  drawCurve(r);
+}
+
+const PRESETS = {
+  bolton: { tier: "26", league: "0.75|1", n: 24, budget: 69.0, exp: 19, pos: 7, promo: false, releg: false, sacked: false, mood: 0.90 },
+  qpr: { tier: "10", league: "0.75|1", n: 24, budget: 3.6, exp: 14, pos: 24, promo: false, releg: false, sacked: false, mood: 0.92 },
+  psg: { tier: "95", league: "0.8|0", n: 18, budget: 880.9, exp: 1, pos: 1, promo: false, releg: false, sacked: false, mood: 0.92 },
+  madrid: { tier: "95", league: "1.0|0", n: 20, budget: 120, exp: 1, pos: 3, promo: false, releg: false, sacked: false, mood: 1.0 },
+};
+function load(p) {
+  const v = PRESETS[p];
+  $("tier").value = v.tier; $("league").value = v.league; $("n").value = v.n; $("budget").value = v.budget;
+  $("exp").value = v.exp; $("pos").value = v.pos; $("promo").checked = v.promo; $("releg").checked = v.releg;
+  $("sacked").checked = v.sacked; $("mood").value = v.mood; render();
+}
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => load(b.dataset.preset)));
+document.querySelectorAll("input, select").forEach(e => e.addEventListener("input", render));
+
+// test cases: inputs and results as the module reported them
+const TESTS = [
+  { name: "Bolton 2029/30 (England 2): 7th, expected 19th", src: "fl27_budget_report_2030_202.txt",
+    s: { tier: 42.5, lf: 0.75, n: 24, budget: 69.0, exp: 19, pos: 7, mood: 0.90 }, want: { m: 1.75, grant: 20.2, salary: 6.1 } },
+  { name: "QPR 2027/28 (England 2): 24th, expected 14th", src: "fl27_budget_report_2028_1327.txt",
+    s: { tier: 17.5, lf: 0.75, n: 24, budget: 3.6, exp: 14, pos: 24, mood: 0.92 }, want: { m: -0.50, grant: -3.6, salary: 0 } },
+  { name: "PSG 2026/27 (France 1): champions, expected 1st, huge budget", src: "offline test, 11 Nov",
+    s: { tier: 150, lf: 0.8, n: 18, budget: 880.9, exp: 1, pos: 1, mood: 0.92 }, want: { m: 1.10, grant: 12.2, salary: 3.7 } },
+  { name: "Stoke 2026/27: manager sacked", src: "offline test, 11 Nov",
+    s: { tier: 42.5, lf: 0.75, n: 24, budget: 10, exp: 12, pos: 20, mood: 0.9, sacked: true }, want: { m: 0, grant: 0, salary: 0 } },
+];
+function runTests() {
+  let rows = `<tr><th>Case</th><th>Report says (old rules)</th><th>Model, old rules</th><th></th><th>Same season under v4 (new bases)</th></tr>`;
+  for (const t of TESTS) {
+    const s = Object.assign({ promo: false, releg: false, sacked: false }, t.s);
+    const r = model(s, V1);
+    const NEWT = { 150: 95, 90: 48, 42.5: 26, 17.5: 10, 4.5: 2.5 };
+    const now = model(Object.assign({}, s, { tier: NEWT[s.tier] || s.tier, lf: s.lf === 1.25 ? 1.15 : s.lf }), V3);
+    const ok = Math.abs(r.grant - t.want.grant) <= 0.15 && Math.abs(r.salary - t.want.salary) <= 0.15 && (s.sacked || Math.abs(r.m - t.want.m) < 0.006);
+    rows += `<tr><td>${t.name}<div class="hint">${t.src}</div></td>
+      <td>${s.sacked ? "no grant" : `x${t.want.m.toFixed(2)}, ${fmt(t.want.grant)} transfer, ${fmt(t.want.salary)} salary`}</td>
+      <td>${s.sacked ? "no grant" : `x${r.m.toFixed(2)}, ${fmt(r.grant)} transfer, ${fmt(r.salary)} salary`}</td>
+      <td class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}</td>
+      <td>${s.sacked ? "no grant" : `x${now.m.toFixed(2)}, ${fmt(now.grant)}, ${fmt(now.salary)}`}</td></tr>`;
+  }
+  $("tests").innerHTML = rows;
+}
+load("bolton");
+runTests();
+</script>
+</body>
+</html>

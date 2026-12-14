@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FL27 player values</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a transfer desk tool, plain and exact.
+   IDEA: the price board in a club's recruitment office: one big price, the levers beside it.
+   PICTURE: the live price card, then the rating x age grid as a heatmap you can click.
+   COLOUR and TYPE: pitch green field, chalk white, one gold accent; Barlow Condensed for figures.
+   LAYOUT: controls + price card in the first screen, grid below, method notes last. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f1,#0c1510);--ink:light-dark(#122018,#e6efe8);--mute:light-dark(#5a6b60,#9bb0a2);--field:light-dark(#1d6b3c,#15502d);--chalk:#f7fbf5;--gold:#e0a91b;--line:light-dark(#d5ddd3,#22352a);--card:light-dark(#ffffff,#122019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:0 0 12px}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.top{background:var(--field);color:var(--chalk)}
+.top .lede{color:#cfe3d5}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:24px}
+.controls{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;height:44px;accent-color:var(--gold)}
+input[type=number],select{font:16px Barlow,sans-serif;height:44px;padding:0 10px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:inherit;width:100%}
+select option{color:#122018}
+output{font-family:"Barlow Condensed",sans-serif;font-size:24px;min-width:3ch;text-align:right}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.price{background:var(--chalk);color:#122018;border-radius:14px;padding:24px;display:grid;gap:12px;box-shadow:0 12px 30px #0003}
+.price .big{font-size:clamp(56px,9vw,96px);line-height:1;font-weight:700}
+.price .range{color:#5a6b60}
+.steps{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:15px}
+.steps li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #dfe6dc;padding-top:6px}
+.steps b{font-family:"Barlow Condensed",sans-serif;font-size:19px;white-space:nowrap}
+.tag{display:inline-block;background:var(--gold);color:#122018;border-radius:6px;padding:2px 8px;font-weight:600;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+td.cell{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+td.on{outline:3px solid var(--gold);outline-offset:-3px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.notes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.notes h3{margin:0 0 6px;font-size:18px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.price{order:-1}}
+@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>What a player is worth in your Master League</h1>
+<p class="lede">The value the transfer AI moves every player towards each 1 July. Set rating, age, position and league; the price updates live.</p>
+<div class="desk">
+ <div class="controls">
+  <label for="r">Rating<div class="row"><input id="r" type="range" min="60" max="95" value="75"><output id="ro">75</output></div></label>
+  <label for="a">Age<div class="row"><input id="a" type="range" min="16" max="38" value="20"><output id="ao">20</output></div></label>
+  <label for="p">Potential gap (points above rating)<div class="row"><input id="p" type="range" min="0" max="15" value="0"><output id="po">0</output></div></label>
+  <label for="pos">Position<select id="pos"></select></label>
+  <label for="lg">League<select id="lg"></select></label>
+ </div>
+ <div class="price" aria-live="polite">
+  <div><span class="tag" id="who">Target value</span></div>
+  <div class="big num" id="val">0</div>
+  <div class="range" id="rng"></div>
+  <ul class="steps" id="steps"></ul>
+ </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The base table (CMF, league not listed, before personal factor)</h2>
+<p class="lede">Millions of euros by rating and age. Click a cell to load it above. Cells are read on a log scale, so values between rows and columns blend smoothly.</p>
+<div class="scroll" style="margin-top:14px"><table id="grid"></table></div>
+<h2 style="margin-top:32px">Floor for players 24 and under</h2>
+<p class="lede">The least a young player is worth from that rating up, whatever the table says.</p>
+<div class="scroll" style="margin-top:14px"><table id="floor"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+<div><h3>Starting values (Player.bin)</h3><p>Used by every new career. Transfermarkt value kept where matched; 22 and under get the square root of Transfermarkt x model when the model is higher; everyone else the model; then the young floor. GigaPack's 108,699 new players get values from this table.</p></div>
+<div><h3>Each 1 July in a career</h3><p>A player moves half the way (log scale) from his current value to the target shown here. A star valued above the plain model at career start keeps up to 1.5x that premium.</p></div>
+<div><h3>Potential</h3><p>Young players are priced at rating + a share of the gap to potential: 0.4 at 19 and under, 0.3 at 20 to 21, 0.17 at 22 to 24, none from 25.</p></div>
+<div><h3>Limits</h3><p>Between 25k and 400M. Above 140M values grow more slowly (x^0.8). Each player also carries a personal factor of 0.85 to 1.1.</p></div>
+</div>
+<p class="wrap small">Numbers from fl27_ai_transfers_advanced.ini as installed on 20 Nov 2026.</p></section>
+
+<script>
+{
+const R=[71,73.5,75.5,77.5,79.5,81.5,83.5,85.5], RL=[70,73,75,77,79,81,83,85], A=[17.5,20.5,23,26,29,32,35.5];
+const AL=['16-19','20-21','22-24','25-27','28-30','31-33','34+'];
+const T=[[3.1,2.4,1.9,1.3,1,0.8,0.3],[12.5,8,4.5,3,2.3,1.2,0.6],[20,12,10,6,4,2.5,1.5],[30,28,20,15,9,4,2],[30,46,30,25,18,8,5],[60,57.5,40,35,25,15,7],[65,70,75,55,40,20,10],[80,100,120,110,70,40,20]];
+const F=[[70,2,1.5,1],[73,8,6,3.5],[75,18,12,8],[76,25,12,8],[77,30,22,15],[79,40,35,22],[81,55,50,30],[83,70,65,50],[85,90,80,70]];
+const POS={GK:.55,CB:.7,LB:.725,RB:.725,DMF:.9,CMF:1,LMF:.85,RMF:.85,AMF:.95,LWF:1.05,RWF:1.05,SS:.85,CF:1.1};
+const LG=[['Not listed (other leagues)',0],['Premier League',.25],['Liga Portugal',.25],['Belgian Pro League',.25],['Bundesliga',.23],['Super Lig',.22],['Serie A',.21],['Ligue 1',.20],['Greek Super League',.20],['Scottish Premiership',.17],['Eredivisie',.16],['Liga MX',.16],['Saudi Pro League',.16],['Brasileirao',.15],['LaLiga',.13],['Championship',.10],['Argentine Primera',.06],['Free agent',-.1]];
+const $=id=>document.getElementById(id);
+$('pos').innerHTML=Object.keys(POS).map(k=>`<option${k==='CMF'?' selected':''}>${k}</option>`).join('');
+$('lg').innerHTML=LG.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join('');
+const seg=(xs,x)=>{if(x<=xs[0])return[0,0,0];const n=xs.length-1;if(x>=xs[n])return[n,n,0];let i=0;while(x>xs[i+1])i++;return[i,i+1,(x-xs[i])/(xs[i+1]-xs[i])]};
+function table(r,a){
+  let extra=1,rr=r;
+  if(r>R[R.length-1]){extra=Math.pow(1.12,r-R[R.length-1]);rr=R[R.length-1]}
+  if(r<R[0]){extra=Math.pow(.75,R[0]-r);rr=R[0]}
+  const [i0,i1,u]=seg(R,rr),[j0,j1,v]=seg(A,a);
+  const L=(i,j)=>Math.log(T[i][j]);
+  const top=L(i0,j0)*(1-v)+L(i0,j1)*v, bot=L(i1,j0)*(1-v)+L(i1,j1)*v;
+  return Math.exp(top*(1-u)+bot*u)*extra;
+}
+function floorOf(r,a){if(a>24)return 0;const c=a<=19?1:a<=21?2:3;let f=0;for(const row of F)if(r>=row[0])f=row[c];return f}
+const fmt=m=>m>=1?`€${m>=100?m.toFixed(0):m.toFixed(1)}M`:`€${Math.round(m*1000)}k`;
+function calc(){
+  const r=+$('r').value,a=+$('a').value,g=+$('p').value,pos=$('pos').value,lg=LG[+$('lg').value];
+  $('ro').value=r;$('ao').value=a;$('po').value=g;
+  const w=a<=19?.4:a<=21?.3:a<=24?.17:0, re=r+w*g;
+  let base=table(re,a), v=base*POS[pos]*(1+lg[1]);
+  const fl=floorOf(r,a); const floored=fl>v; if(floored)v=fl;
+  if(v>140)v=140*Math.pow(v/140,.8); v=Math.min(400,Math.max(.025,v));
+  $('val').textContent=fmt(v);
+  $('rng').textContent=`Personal factor puts him between ${fmt(v*.85)} and ${fmt(v*1.1)}`;
+  $('who').textContent=floored?'Target value (young floor)':'Target value';
+  const steps=[[`Table at rating ${re.toFixed(1)}${w&&g?` (${r} + ${w} x ${g} potential)`:''}, age ${a}`,fmt(base)],[`Position ${pos}`,`x ${POS[pos]}`],[`League: ${lg[0]}`,`${lg[1]>=0?'+':''}${Math.round(lg[1]*100)}%`],[a<=24?`Young floor at ${r}, age ${a}`:'Young floor','' + (a<=24?fmt(fl):'none from 25')]];
+  $('steps').innerHTML=steps.map(s=>`<li><span>${s[0]}</span><b>${s[1]}</b></li>`).join('');
+  document.querySelectorAll('td.cell').forEach(c=>c.classList.toggle('on',+c.dataset.r===r&&AL[+c.dataset.c]===bucket(a)));
+}
+const bucket=a=>a<=19?'16-19':a<=21?'20-21':a<=24?'22-24':a<=27?'25-27':a<=30?'28-30':a<=33?'31-33':'34+';
+const mid=[18,21,23,26,29,32,35];
+$('grid').innerHTML=`<thead><tr><th>Rating</th>${AL.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+RL.map((rl,i)=>`<tr><th>${rl}</th>${T[i].map((x,j)=>{const t=Math.min(1,Math.log(x/0.3)/Math.log(400));return `<td class="cell" data-r="${rl}" data-c="${j}" style="background:color-mix(in srgb,var(--gold) ${Math.round(t*70)}%,transparent)">${x}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+$('floor').innerHTML=`<thead><tr><th>From rating</th><th>19 and under</th><th>20-21</th><th>22-24</th></tr></thead><tbody>`+F.map(f=>`<tr><th>${f[0]}</th><td>€${f[1]}M</td><td>€${f[2]}M</td><td>€${f[3]}M</td></tr>`).join('')+'</tbody>';
+$('grid').addEventListener('click',e=>{const c=e.target.closest('td.cell');if(!c)return;$('r').value=c.dataset.r;$('a').value=mid[+c.dataset.c];$('p').value=0;$('pos').value='CMF';$('lg').value=0;calc()});
+['r','a','p','pos','lg'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+}
+</script>
+</body></html>

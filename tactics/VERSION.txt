@@ -1,0 +1,14 @@
+﻿FL27 club tactics builder  release 2026-11-25 (zone fix; installed 2026-11-25 07:45, Edit file MD5 0041330A, Tactics.bin 12080B9C, TacticsFormation.bin 6D662F2B)
+
+build_batch1.py       builder (name kept from batch 1; builds all 24 leagues)
+specs_laliga.py       La Liga researched specs
+specs_zauto.py        22 other leagues: shape families, researched overrides, strength tiers
+verify_batch1.py      independent re-decode and checks; installer stops if it fails
+export_board.py       exports shapes for the Tactics Board viewer
+install_tactics.ps1 / Install tactics.bat   game-closed check, build, verify, backup, install, hash check
+decoder\fl27_tactics_decode.lua   Lua decoder for the 600-byte in-memory tactics record (used by the transfer module's tactics())
+decoder\test_decode.py            LuaJIT (lupa) test of the decoder against a memory dump
+
+Builds research-based 2026/27 tactics for 448 clubs in the top 24 leagues: three distinct presets per club (main, defensive, attacking), each with kick-off, in-possession and out-of-possession shapes using free positioning, the seven style flags, four advanced instructions, five levels, fluid formation and Switch Preset Tactics on, a best-fit XI and join attack (two most aerial centre-backs plus the best aerial outfielder). Writes the user's live Edit file and an override Tactics.bin / TacticsFormation.bin in FL27_GigaPack_Overrides. Rules checked on every club: position zones, no overlaps, full-backs never deeper than centre-backs, line-up valid, database = Edit file.
+Needs: Python 3 with numpy; the user's own FL27 27.1.x game files (Team.bin, Player.bin, Edit file) and Edit key (not shipped); Admin tools pescrypt.py, pesdb.py, tactics_lib.py, tactics.py and rebuild script fa1.py (owned by Admin, see below). Optional: lupa for the decoder test.
+Paths are hard-coded to the original setup (C:\Games\..., the user's Documents) and need changing for another PC.

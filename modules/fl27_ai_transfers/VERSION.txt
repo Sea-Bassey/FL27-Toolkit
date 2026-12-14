@@ -1,0 +1,8 @@
+FL27 AI Transfers v123 (14 Dec 2026, copied from the test PC for the Technical Area beta)
+
+modules\fl27_ai_transfers.lua            v123  MD5 258F43BC4EC885D0DE6B21D47E9D63CA  (comments made neutral; code as installed)
+modules\fl27_ai_transfers.ini                  MD5 AAE7DCC9431146429C241CBCE1C768EC
+modules\fl27_ai_transfers_advanced.ini         MD5 5B68C6FCF783E58A354A62172E8B0EA9
+
+Install: copy the three files to SiderAddons\modules and add lua.module = "fl27_ai_transfers.lua" to sider.ini, after fl27_write_guard.lua and before fl27_budget.lua and technical_area.lua. Game closed.
+Technical Area 0.99.x needs v116 or later (set_playing_style).
