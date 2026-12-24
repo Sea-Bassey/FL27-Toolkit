@@ -1,9 +1,9 @@
 ﻿# fl27_regens
 
-- Version: 1.32 (installed 23 Nov 2026)
+- Version: 1.42 (23 Dec 2026: academy levels for clubs known for their youth work)
 - Files and MD5:
-  - fl27_regens.lua  4597CDE22B8CBCF325609E602B61C913
-  - fl27_regens.ini  0166DA3D4B52AC204272AEDA50232861
+  - fl27_regens.lua  5432A4F43CCB54837A93A8E1F2996283
+  - fl27_regens.ini  EC3374A4C68AE8715773C9D19FC65F82
   - fl27_regens_names.txt  934EB299612F2F6DEAD585059C4B1261 (name banks per naming culture, written by hand)
 - Install: the three files in `SiderAddons\modules`, `lua.module = "fl27_regens.lua"` in sider.ini.
 

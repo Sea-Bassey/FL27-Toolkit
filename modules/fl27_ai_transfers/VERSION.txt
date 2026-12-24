@@ -1,6 +1,6 @@
-FL27 AI Transfers v125 (14 Dec 2026, copied from the test PC for the Technical Area beta)
+FL27 AI Transfers v130 (23 Dec 2026: block_signings also stops a loan with an option to buy; v129: block_signings(key, forbids) holds signings on the game's own screens to a rule, seen working in the game; v128: recall_loan(player_id) brings your loaned player home early; v127: v125.1 plus best_players by last season's ratings, v126, read from the career's capture file whatever club it was filed under, v127)
 
-modules\fl27_ai_transfers.lua            v125  MD5 FE997D19AA254DBE6D5ECBDB8358C823  (comments made neutral; code as installed)
+modules\fl27_ai_transfers.lua            v130    MD5 EC1930EA6F536D8EF2AC2F4B678DD13C
 modules\fl27_ai_transfers.ini                  MD5 AAE7DCC9431146429C241CBCE1C768EC
 modules\fl27_ai_transfers_advanced.ini         MD5 5B68C6FCF783E58A354A62172E8B0EA9
 

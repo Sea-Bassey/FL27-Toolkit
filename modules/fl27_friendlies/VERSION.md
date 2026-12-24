@@ -8,6 +8,8 @@ Puts the human club into one of the game's own Master League pre-season tours. E
 
 All-Star match: after a trophy, Technical Area can invite a World Selection side (team id 5129, filled with the best players per position by overall or match rating) into the next summer's tour. It needs `fl27_ai_transfers` v102 or later for `best_players`; with an older transfer module the invite reports that and nothing else changes.
 
+All-Star crest: `allstar\common\render\symbol\flag\e_005129_f*.png` (128, 256 and 512 px) is the laurel "WORLD XI" crest chosen for World Selection (14 Dec 2026). Copy the `common` folder into a livecpk folder listed above `Logos_FL27` in sider.ini (for example `Emblem Updates FL27`). The game reads team 5129's emblem as `e_005129_f`, not `emb_5129` in `emblemLc` (that folder holds competition logos). Checked in FL27 on 21 Dec 2026: the Schedule and the match screen show it.
+
 Interface `ctx.fl27.friendlies`: `version`, `enabled()`, `set_enabled(on)`, `last_join()` (day, comp, comp_name, opponents, text of the invitation in the player's language), `allstar_enabled()`, `allstar_set_enabled(on)`, `allstar_set_rule("overall" | "match_rating")`, `allstar_invite(when)`, `allstar_offer()`, `allstar_accept()`, `allstar_decline()`, `allstar_scheduled()`.
 
 Research commands, one per line in `modules\fl27_friendlies_cmd.txt` (answers in `modules\fl27_friendlies.log`): `tours`, `joindry|<comp>|<team id>`, `join|<comp>|<team id>`, `allstar`, `allstaroffer`.
@@ -16,4 +18,3 @@ Needs FL27 27.1.2, Sider 7.3.3 with `luajit.ext.enabled = 1`, and the GigaPack (
 
 Status: the automatic summer join passed in game from 0.4 on. The All-Star invite passed offline only. Open: one tour match opened with blank teams after skipping days through Technical Area; the game's own menu path is still to be checked.
 
-`offline_test.py` runs the module in LuaJIT (the `lupa` package) against a Master League memory dump and a tour table block dump, with a stub for the transfer module: `python offline_test.py fl27_friendlies.lua <ML dump> <block dump or -> tours auto joindry|105|<id>`.

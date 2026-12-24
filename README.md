@@ -7,12 +7,12 @@ Technical Area bundles these modules in its own download, so most people never n
 ## Modules
 | Module | What | Version |
 |---|---|---|
-| `fl27_ai_transfers` | CPU transfer AI for Master League (a port of LM AI Director 1.3.0): CPU clubs buy, sell, loan, release and sign free agents through the game's own transfer code; release clauses; season-end rating and value changes; a read/write interface (`ctx.fl27.transfers`) for other modules | v125 |
-| `fl27_regens` | Master League regens get a new identity: name, potential, abilities, style, skills, contract | 1.32 |
-| `fl27_budget` | Board budgets for the human club: yearly grant against a pre-season expectation, wage-ceiling cap | 6.16 |
+| `fl27_ai_transfers` | CPU transfer AI for Master League (a port of LM AI Director 1.3.0): CPU clubs buy, sell, loan, release and sign free agents through the game's own transfer code; release clauses; season-end rating and value changes; a read/write interface (`ctx.fl27.transfers`) for other modules | v130 |
+| `fl27_regens` | Master League regens get a new identity: name, potential, abilities, style, skills, contract | 1.42 |
+| `fl27_budget` | Board budgets for the human club: yearly grant against a pre-season expectation, wage-ceiling cap | 6.17 |
 | `fl27_friendlies` | Puts your club into the game's summer pre-season tours; All-Star match against a World Selection after a trophy | 0.5.4 |
-| `fl27_ml_home` | ML home screen arranged around Technical Area, with its flow and layout files | 0.6.0 |
-| `ML_FastForward` | Master League fast-forward to a date (the game runs its own days); Technical Area's Continue and sim-to-date use it | 1.9 |
+| `fl27_ml_home` | ML home screen arranged around Technical Area, with its flow and layout files | 0.6.3 |
+| `ML_FastForward` | Master League fast-forward to a date (the game runs its own days); Technical Area's Continue and sim-to-date use it | 2.4 |
 | `fl27_write_guard` | Fixes the heap crash caused by Sider's `memory.write` | 1.1 |
 | `fl27_joinattack` | Re-picks CPU clubs' corner attackers when squads change | release 17 Nov 2026 |
 | `BootRotation` | Boot colourways change each Master League season | 2.0 |

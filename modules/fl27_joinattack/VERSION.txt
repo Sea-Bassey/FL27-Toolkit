@@ -1,5 +1,5 @@
 ﻿fl27_joinattack  release 2026-11-17  (no version string in the file)
-fl27_joinattack.lua  13,111 bytes  MD5 DFB81218E0B34AAE51E0C21FE605CB7F
+fl27_joinattack.lua  6,541 bytes  MD5 DFB81218E0B34AAE51E0C21FE605CB7F
 fl27_joinattack.ini      55 bytes  MD5 BAFEF56EF00A0A07A699E7FDC90EABD6  (enabled = 1, write = 1, log_changes = 15, verbose = 0)
 Not shipped: fl27_joinattack.log and fl27_joinattack_clubs.txt (runtime output).
 sider.ini: lua.module = "fl27_joinattack.lua" (line 363 on 26 Nov), after fl27_budget.lua.
