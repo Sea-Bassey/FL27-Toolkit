@@ -1,0 +1,5 @@
+layout=game
+auto_open=after
+wheel=false
+theme=claret
+uncovered=tab
