@@ -7,7 +7,7 @@ To install a module by hand:
 1. Close the game.
 2. Copy the module's files (the `.lua` and any `.ini`) from its folder in `modules/` into `SiderAddons\modules`.
 3. Add its line to `SiderAddons\sider.ini`, in this load order:
-   `fl27_write_guard.lua`, `fl27_ai_transfers.lua`, `fl27_budget.lua`, `technical_area.lua`, `fl27_ml_home.lua`, `ML_FastForward.lua`.
+   `fl27_write_guard.lua`, `fl27_game.lua`, `fl27_ai_transfers.lua`, `fl27_budget.lua`, `technical_area.lua`, `fl27_ml_home.lua`, `ML_FastForward.lua`.
 4. Make sure `sider.ini` has `lua.enabled = 1`, `luajit.ext.enabled = 1`, `jit.enabled = 0`, `livecpk.enabled = 1` (and `match-stats.enabled = 1` for the transfer module's match guard).
 5. Start the game through Sider.
 

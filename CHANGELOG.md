@@ -1,5 +1,65 @@
 # Changelog
 
+## 2026-12-25: ML_FastForward 2.9
+- **After No the game stands in its Forward Time menu**, not at the home screen, so 2.8 waited there. The menu is closed after three seconds and the run ends, and its reason is written together with its end: Technical Area showed no note. Seen in the game on 2.8 (Yes went on as it should).
+
+## 2026-12-25: ML_FastForward 2.8
+- **No to a question the game asks during a run ends the run.** It stayed armed, also through a save loaded after it. Three seconds back at the home screen without a new day end it now; after Yes the run goes on as before. Seen in the game on 2.7.
+
+## 2026-12-25: fl27_ai_transfers v141
+- **The nation of a player whose country has an id over 255** (Serbia, Montenegro, Kosovo, Taiwan) was read one byte short: Djordje Petrovic stood as "FK Partizan" with a wrong flag. The GigaPack marks that club like a national team, so a name that is a country's now goes first. The rule of a challenge by nation reads the same. Seen in the game on v140.
+
+## 2026-12-25: ML_FastForward 2.7
+- **An order from Technical Area is no longer lost when the game's menu cannot be read at that moment.** Seen on the first Continue of a new career: the run was armed, nothing was pressed, and Technical Area then opened the empty match menu. The start waits for the home screen now.
+
+## 2026-12-25: ML_FastForward 2.6
+- **A run that the game ends early goes on.** Aimed at 22 August, a standard game was back at its menu on the 21st with the run still armed, and nothing pressed on. After three seconds at the menu without a new day, Forward Time is pressed again. If the same day does not pass after three goes, the run ends and says so.py`), not yet in the game.
+
+## 2026-12-25: fl27_ai_transfers v140
+- **Results, scorers and form** could stay empty after a save was loaded. The list of the season's matches is made once a week, and when it was made while the game was still reading the save it was empty or short, and kept. The module now sees that more matches are there and makes it again. Seen in the game on 0.99.203.
+
+## 2026-12-25: fl27_ai_transfers v139
+- **Market values of players rated 76 to 85** were up to 0.4% too high in a standard game: one number of the game's sum was misread (1,849,488 for 1,850,000). Biancone showed 18.00M where the game shows 17.948M. The other ten players v138 called one rating point apart are right in the game: the list they were compared with had other ratings.
+
+## 2026-12-25: fl27_ai_transfers v138
+- **Market values in a standard game** are the game's own. Its database has none, and the game works each one out: from the rating and the age, then position, fame, the club's rank, standing and form. The module does the same sum now, in place of a curve fitted to 76 values. Compared with those 76 on a real career: 65 within 1%, ten more are one rating point apart, and one has a stored value, which is used as it is. The curve was a quarter or more off for 12 of them.
+- `fl27_game.lua` knows where the ranks of the clubs are.
+
+## 2026-12-25: fl27_ai_transfers v137
+- **Formations of other clubs** carry the name the game's Game Plan shows. It goes by positions alone, in four lines: defenders; DMF and CMF; LMF, RMF and AMF; wingers and strikers. v136 went by depth and gave another name for 686 of 1,566 clubs (Everton 4-1-2-3, 4-3-3 in the game). The rule fits all 15 ready-made formations in the game's own list.
+
+## 2026-12-25: fl27_ai_transfers v136
+- **Formations of other clubs** are named from where the men stand, by the same rule as Technical Area's own pages. A 4-4-2 read 4-2-2-2. Checked against two line-ups read in the game.
+
+## 2026-12-25: ML_FastForward 2.5
+- **Continue to a date stops on that date**, also when it has no match or big event. The day loop stopped there, but three later steps of the game asked again how important the day is and ran on to the day before the next match. They now hear that the day matters, once the loop has stopped on the chosen date. Match days and normal play get the game's own answer. If the game's code differs at one of the places, nothing there is changed.
+## 2026-12-25: fl27_budget 6.20
+- **The budgets after loading a save again.** With the same day loaded a second time in one session the module kept the figures of the first load and answered without them until the next day. Technical Area waits for them.
+
+## 2026-12-25: fl27_ai_transfers v135
+- **National teams in a standard game** are found: that game sets the top bit of the byte that tells them from clubs. Call-ups are known there now, and national teams with a league number no longer count as clubs of a league.
+- **Log**: an identical trial signing is written once a session. It was a line every minute.
+
+## 2026-12-25: fl27_ai_transfers v134
+- **Release clauses at CPU clubs in a standard game.** The rule starts from a player's value, the standard database has none, and so nearly everyone was told he has no clause. The value is worked out now, once a session. Careers already running get their clauses too.
+
+## 2026-12-25: fl27_ai_transfers v133, fl27_budget 6.19
+- **Player values in a standard game** follow the ones the game shows (they came out at about half). Fitted to 76 values read in the game.
+- **Country names** come from the list by id where the career holds no national teams. Without its league's country, Technical Area reckoned a club's income far too low.
+- **The board's target** is known on the first day of a career.
+- The `peek`, `ptr`, `set` and `find` commands read their addresses again.
+
+## 2026-12-25: fl27_ai_transfers v132
+- A standard game's database has no market values: the game works them out for its own screens, and ours said 0. The module now works out its own from rating, age, position and league (close to the game's, not the same). Fees and wages of other clubs' moves use it too. Nothing is written over the game's own values at the season's end.
+- Competition names: some leagues read "????" in a standard game.
+
+## 2026-12-25: fl27_game 1.0, fl27_ai_transfers v131, fl27_budget 6.18, fl27_regens 1.43, BootRotation 2.1
+- New module `fl27_game.lua`: which game is running and where its career data is, in one place. The transfers, budget and regens modules read the career through it and need it above them in sider.ini.
+- Standard game (no GigaPack): squad, league tables, leaders, results, fixtures, competitions, Game Plan, job offers and season-end ratings, which only worked in the GigaPack world.
+- `BootRotation` takes the date from `fl27_game.lua`. It read the standard game's place only, so in the GigaPack world the boots never changed.
+- `fl27_ai_transfers.ini` ships with `research commands = no` again.
+- SP Football Life 2026 and PES 2021 are recognised but untested. Where the game's code is not the one we know, careers are shown and nothing in the game is changed.
+
 ## 2026-12-24: fl27_budget 6.17
 - `status()` gives the new transfer budget and wage ceiling at once after `set("add_transfer")` or `set("add_salary")`. They showed only from the next day, so after a change of club Technical Area had the old club's money for a day. What is written to the game is unchanged.
 

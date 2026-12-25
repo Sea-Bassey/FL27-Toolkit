@@ -1,10 +1,10 @@
 ﻿# fl27_regens
 
-- Version: 1.42 (23 Dec 2026: academy levels for clubs known for their youth work)
+- Version: 1.43 (25 Dec 2026: career addresses come from fl27_game.lua; 1.42: academy levels for clubs known for their youth work)
 - Files and MD5:
-  - fl27_regens.lua  5432A4F43CCB54837A93A8E1F2996283
+  - fl27_regens.lua  95779BEA4252FEE12F976BA02F209BF8
   - fl27_regens.ini  EC3374A4C68AE8715773C9D19FC65F82
   - fl27_regens_names.txt  934EB299612F2F6DEAD585059C4B1261 (name banks per naming culture, written by hand)
-- Install: the three files in `SiderAddons\modules`, `lua.module = "fl27_regens.lua"` in sider.ini.
+- Install: the three files in `SiderAddons\modules`, `lua.module = "fl27_regens.lua"` in sider.ini after `fl27_game.lua`.
 
 Master League regens. When the game turns a retired player into a youth "regen" (at the 1 July rollover, and from about 3 January for players released on 1 January), the module gives him a new identity in the loaded career: a name from his nationality's name bank, a nationality, body, abilities and overall from a potential model (gems, a youth-gap boost in the first seasons), playing style, COM styles, skills, value, salary and contract. It keeps a names file per career and applies it again after every load, writes a report per season, catches up regens it missed (it compares ages with the database ages it records on the first ML day of a new career), and offers a read-only interface for Technical Area (`ctx.fl27.regens`: version, status(), potential(id)). Needs FL27 27.1.2 with Sider 7.3.3 (LuaJIT ffi on, `luajit.ext.enabled = 1`); works with the stock layout and the GigaPack (Mod Studio fl26caps) layout. MatchFocus must be off or loaded after it (MatchFocus 2.1.11 stops display_frame for every module after it). If Mod Studio's `fl26regen.lua` is installed, set its `FLAGS = 0` and turn off its regen face rewrite, or both modules rename regens (Mod Studio restores that file on every Build). Optional face donor lists (`fl27_regens_faces.txt`, `_fafaces.txt`, `_realfaces.txt`, `_packfaces.txt`, `_lightbeard.txt`) are left out because they are built from the game database and a third-party face pack; without them regens keep the face the game gives them. Per-career runtime files (`fl27_regens_regennames_*`, `_report_*`, `_faces_<key>`, `_career.txt`, `_dbages.txt`, `_dec.bin`, `_june.bin`, `_cmd.txt`) are created by the module.
